@@ -1,0 +1,19 @@
+# ===== Python 缓存 =====
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# ===== 数据集与模型（体积大，可从脚本重新下载/生成）=====
+data/
+outputs/
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db

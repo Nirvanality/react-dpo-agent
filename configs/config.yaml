@@ -1,0 +1,79 @@
+# =============================================================
+# 全局配置：按你的服务器路径修改 paths 即可
+# =============================================================
+seed: 42
+
+paths:
+  # 数据与模型（服务器上改成绝对路径）
+  hotpotqa_file: data/hotpot_dev_distractor_v1.json
+  msagent_file: data/msagent_bench_train.jsonl        # 选做
+  trajectories_dir: outputs/trajectories
+  preferences_file: outputs/preferences/preferences.jsonl
+  sft_file: outputs/preferences/sft_warmup.jsonl       # 选做 SFT 预热
+  results_dir: outputs/results
+  models_dir: /mnt/models/qwen/Qwen2.5-7B-Instruct
+
+# 基座模型
+model:
+  name: Qwen/Qwen2.5-7B-Instruct
+
+# 推理后端：vllm（服务器推荐）| transformers（本地调试/评测 LoRA）
+inference:
+  backend: vllm
+  vllm_base_url: http://127.0.0.1:8000/v1
+  vllm_api_key: token-abc123
+  model_name: Qwen2.5-7B-Instruct       # 与 vllm serve 的 --served-model-name 一致
+  max_new_tokens: 2048
+  temperature: 0.0
+  top_p: 0.9
+
+# ReAct 智能体
+agent:
+  max_steps: 8              # 最大工具调用步数
+  max_repeat: 3             # 相同 (tool, args) 在轨迹中出现该次数即判循环（不要求连续）
+  top_k_retrieval: 3        # 检索返回段落数
+  max_retrieval_chars: 1500 # 单次检索拼接的最大字符数
+  few_shot: true            # 是否在 system prompt 里附加 few-shot 示例（开启可显著提升基线）
+
+# 失败判定阈值
+failure:
+  em_success: true          # true=用 EM 判成功；false=用 F1 >= f1_threshold
+  f1_threshold: 0.6
+
+# 偏好对构造（必做②）
+preferences:
+  max_pairs: 5000           # 偏好对数量上限
+  prefer_same_question: true# 优先同题的成功/失败配对
+  same_question_only: true  # 只配同题（DPO 要求 prompt 一致），关闭跨题配对
+  supplement_msagent: false # 是否用 MSAgent-Bench 补充（仅用于 SFT 预热，不用于 DPO 对）
+  supplement_ratio: 0.2
+
+# DPO 训练（必做③）
+dpo:
+  beta: 0.1                 # DPO 超参 β —— 消融实验扫描该值
+  learning_rate: 5.0e-6
+  num_train_epochs: 3
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 2
+  max_length: 1024
+  max_prompt_length: 512
+  lora_r: 64
+  lora_alpha: 128
+  lora_dropout: 0.05
+  use_qlora: true           # 4bit QLoRA（需 bitsandbytes + CUDA）
+  bf16: true
+  gradient_checkpointing: true
+  logging_steps: 5
+  save_steps: 200
+  output_dir: outputs/dpo_models/beta_0.1
+
+# 评测规模（HotpotQA 取样）
+evaluate:
+  num_questions: 200        # 评测题目数（-1 表示全量）
+  shuffle: true
+
+# 消融实验（必做④）
+ablation:
+  betas: [0.01, 0.1, 0.3, 0.5, 1.0]
+  num_questions: 100
+  output_dir: outputs/dpo_models   # 各 beta 模型保存在 output_dir/beta_<beta>

@@ -1,0 +1,14 @@
+# 与 AutoDL 4090 镜像（PyTorch 2.1.2 + CUDA 11.8）匹配的一套版本
+# 注意：transformers 5.x 要求 torch>=2.6，本镜像 torch 2.1.2，必须用 4.x 系列
+torch>=2.1.0,<2.2.0
+transformers==4.46.3
+trl==0.12.1
+peft==0.13.2
+accelerate==0.34.2
+datasets==2.21.0
+bitsandbytes==0.44.1
+openai>=1.30.0
+pyyaml>=6.0
+tqdm>=4.66.0
+sentencepiece>=0.1.99
+numpy>=1.24.0
