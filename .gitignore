@@ -5,7 +5,7 @@ __pycache__/
 .ipynb_checkpoints/
 
 # ===== 数据集与模型（体积大，可从脚本重新下载/生成）=====
-data/
+/data/
 outputs/
 models/
 *.safetensors

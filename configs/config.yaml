@@ -43,7 +43,7 @@ failure:
 # 偏好对构造（必做②）
 preferences:
   max_pairs: 5000           # 偏好对数量上限
-  prefer_same_question: true# 优先同题的成功/失败配对
+  prefer_same_question: true  # 优先同题的成功/失败配对
   same_question_only: true  # 只配同题（DPO 要求 prompt 一致），关闭跨题配对
   supplement_msagent: false # 是否用 MSAgent-Bench 补充（仅用于 SFT 预热，不用于 DPO 对）
   supplement_ratio: 0.2

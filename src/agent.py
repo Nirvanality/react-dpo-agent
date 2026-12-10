@@ -7,7 +7,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 
 from .backend import ModelBackend
-from .parser import detect_loop, parse_action, parse_final_answer
+from .parser import assistant_turn, detect_loop, parse_action, parse_final_answer
 from .prompts import build_messages
 from .retriever import HotpotRetriever
 from .tools import build_tools
@@ -53,6 +53,17 @@ class ReActAgent:
         gold_answer: str,
         context_paragraphs: list[tuple[str, str]],
     ) -> Trajectory:
+        session = self.interact(question_id, question, gold_answer, context_paragraphs)
+        messages = next(session)
+        while True:
+            reply = self.backend.generate(messages)
+            try:
+                messages = session.send(reply)
+            except StopIteration as finished:
+                return finished.value
+
+    def interact(self, question_id, question, gold_answer, context_paragraphs):
+        """Yield the current conversation and receive one assistant turn at a time."""
         retriever = HotpotRetriever(context_paragraphs, top_k=self.top_k, max_chars=self.max_retrieval_chars)
         tools = build_tools(retriever)
 
@@ -64,7 +75,9 @@ class ReActAgent:
         final_answer: str | None = None
 
         for _step in range(self.max_steps):
-            completion = self.backend.generate(messages)
+            completion = yield messages
+            if self.agent_cfg.get("strict_tool_turn", True):
+                completion = assistant_turn(completion)
             messages.append({"role": "assistant", "content": completion})
             traj.conversation.append({"role": "assistant", "content": completion})
 
@@ -84,15 +97,8 @@ class ReActAgent:
             if tool is None:
                 # 幻觉：调用了不存在的工具
                 traj.hallucination_events += 1
-                traj.num_tool_calls += 1
-                action_history.append((action.tool, action.args or ""))
-                obs = f"Observation: Error: unknown tool '{action.tool}'. Available tools: {', '.join(tools)}."
-                messages.append({"role": "user", "content": obs})
-                traj.conversation.append({"role": "user", "content": obs})
-                continue
-
-            # 合法工具：执行
-            result = tool.run(action.args or "")
+            else:
+                result = tool.run(action.args or "")
             traj.num_tool_calls += 1
             action_history.append((action.tool, action.args or ""))
 
@@ -102,11 +108,13 @@ class ReActAgent:
                 traj.failure_type = "repeated_call"
                 break
 
-            if not result.ok:
+            if tool is None:
+                obs = f"Observation: Error: unknown tool '{action.tool}'. Available tools: {', '.join(tools)}."
+            elif result.ok:
+                obs = f"Observation: {result.text}"
+            else:
                 traj.param_error_events += 1
                 obs = f"Observation: Error: {result.error}"
-            else:
-                obs = f"Observation: {result.text}"
 
             messages.append({"role": "user", "content": obs})
             traj.conversation.append({"role": "user", "content": obs})

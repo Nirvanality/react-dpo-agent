@@ -1,23 +1,13 @@
 #!/usr/bin/env bash
-# 一键流水线：采集 -> 失败统计 -> 构造偏好对 -> DPO 训练 -> 评测
+# Run the paired held-out experiment; use a fresh output folder for a new protocol.
 set -euo pipefail
-
+cd "$(dirname "$0")/.."
 CONFIG="${1:-configs/config.yaml}"
-
-echo "==> 1/5 采集轨迹"
-python -m src.collect_trajectories --config "$CONFIG"
-
-echo "==> 2/5 失败分类统计"
-python -m src.failure_analysis --config "$CONFIG"
-
-echo "==> 3/5 构造偏好对"
-python -m src.build_preferences --config "$CONFIG"
-
-echo "==> 4/5 DPO 训练"
-python -m src.train_dpo --config "$CONFIG"
-
-echo "==> 5/5 评测（原始基线 vs DPO 后）"
-python -m src.evaluate --config "$CONFIG" --tag baseline
-python -m src.evaluate --config "$CONFIG" --adapter outputs/dpo_models/beta_0.1 --tag dpo
-
-echo "完成。"
+if (( $# > 0 )); then shift; fi
+MODEL_DIR="${MODEL_DIR:-$(python -c 'import sys,yaml;print(yaml.safe_load(open(sys.argv[1]))["paths"]["models_dir"])' "$CONFIG")}"
+HOTPOT_FILE="${HOTPOT_FILE:-$(python -c 'import sys;from src.utils import load_config,resolve_path;p=sys.argv[1];print(resolve_path(p,load_config(p),"hotpotqa_file"))' "$CONFIG")}"
+STUDY_DIR="${STUDY_DIR:-experiments/new_run}"
+MSAGENT_DEV="${MSAGENT_DEV:-data/msagent_bench_dev.jsonl}"
+python -m scripts.audit_msagent "$MSAGENT_DEV" "$STUDY_DIR/msagent_audit.json"
+python -u -m src.course_study --config "$CONFIG" --model "$MODEL_DIR" --hotpot "$HOTPOT_FILE" --out "$STUDY_DIR" "$@"
+python -m scripts.summarize_study "$STUDY_DIR"

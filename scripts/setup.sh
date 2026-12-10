@@ -11,6 +11,5 @@ source activate react-dpo 2>/dev/null || conda activate react-dpo
 
 echo "==> 安装依赖"
 pip install -r requirements.txt
-pip install -U modelscope datasets
 
 echo "==> 完成。后续命令都请在 react-dpo 环境下运行。"

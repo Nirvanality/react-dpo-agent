@@ -9,6 +9,13 @@ ACTION_RE = re.compile(r"Action:\s*([A-Za-z_][\w]*)\s*\[(.*)\]\s*$", re.MULTILIN
 FINAL_RE = re.compile(r"Final Answer:\s*(.+?)\s*$", re.DOTALL)
 
 
+def assistant_turn(text: str) -> str:
+    """Keep the assistant's first action; observations belong to the tool runtime."""
+    prefix = re.split(r"(?im)^\s*Observation\s*:", text, maxsplit=1)[0].strip()
+    action = ACTION_RE.search(prefix)
+    return prefix[:action.end()].rstrip() if action else prefix
+
+
 @dataclass
 class ParsedAction:
     tool: str | None = None
