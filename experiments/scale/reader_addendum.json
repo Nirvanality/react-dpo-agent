@@ -1,0 +1,15 @@
+{
+  "sources": [
+    "empty",
+    "oracle"
+  ],
+  "splits": [
+    "prior60",
+    "new60"
+  ],
+  "readers": [
+    "7",
+    "14"
+  ],
+  "note": "Exploratory empty-evidence and oracle-document diagnostics, same reader prompt; oracle uses labels only for this diagnostic."
+}

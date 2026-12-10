@@ -72,16 +72,24 @@ class TransformersBackend(ModelBackend):
             # PeftModel(4bit + LoRA) 直接推理即可。
 
         self.model.eval()
+        self.tokenizer.padding_side = "left"
+        if self.tokenizer.pad_token is None:
+            self.tokenizer.pad_token = self.tokenizer.eos_token
         self.max_new_tokens = max_new_tokens
         self.temperature = temperature
         self.top_p = top_p
 
     def generate(self, messages, **kw) -> str:
+        return self.generate_batch([messages], **kw)[0]
+
+    def generate_batch(self, conversations, **kw):
         import torch
 
-        prompt = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-        inputs = self.tokenizer(prompt, return_tensors="pt").to(self.model.device)
+        prompts = [self.tokenizer.apply_chat_template(m, tokenize=False, add_generation_prompt=True)
+                   for m in conversations]
+        inputs = self.tokenizer(prompts, return_tensors="pt", padding=True).to(self.model.device)
         temperature = kw.get("temperature", self.temperature)
+        stopping = {"stop_strings": ["\nObservation:"], "tokenizer": self.tokenizer} if kw.get("stop_at_observation") else {}
         with torch.no_grad():
             out = self.model.generate(
                 **inputs,
@@ -89,8 +97,9 @@ class TransformersBackend(ModelBackend):
                 temperature=temperature,
                 top_p=kw.get("top_p", self.top_p),
                 do_sample=temperature > 0,
+                **stopping,
             )
-        return self.tokenizer.decode(out[0][inputs["input_ids"].shape[1] :], skip_special_tokens=True)
+        return self.tokenizer.batch_decode(out[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)
 
 
 def build_backend(cfg: dict, adapter_path: str | None = None) -> ModelBackend:

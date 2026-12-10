@@ -12,7 +12,7 @@ from src.utils import get_logger, load_config, read_jsonl, resolve_path, setup_l
 log = get_logger("train_dpo")
 
 
-def train(cfg: dict, config_path: str, beta: float, output_dir: str | Path) -> str:
+def train(cfg: dict, config_path: str, beta: float, output_dir: str | Path, *, trainer_class=None) -> str:
     import torch
     from datasets import Dataset
     from peft import LoraConfig, prepare_model_for_kbit_training
@@ -70,7 +70,8 @@ def train(cfg: dict, config_path: str, beta: float, output_dir: str | Path) -> s
         remove_unused_columns=False,
     )
 
-    trainer = DPOTrainer(
+    trainer_type = trainer_class or DPOTrainer
+    trainer = trainer_type(
         model=model,
         ref_model=None,  # 由 DPOTrainer 内部自动创建参考模型
         args=dpo_args,

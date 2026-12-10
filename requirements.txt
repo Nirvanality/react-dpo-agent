@@ -11,4 +11,6 @@ openai>=1.30.0
 pyyaml>=6.0
 tqdm>=4.66.0
 sentencepiece>=0.1.99
-numpy>=1.24.0
+numpy>=1.24.0,<2
+pyarrow<21
+setuptools<81

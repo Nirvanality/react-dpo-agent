@@ -1,0 +1,12 @@
+{
+  "n": 34,
+  "labels": {
+    "reasoning": 6,
+    "wording": 20,
+    "specificity": 3,
+    "ambiguous": 4,
+    "incomplete": 1
+  },
+  "all_sentences_visible": 34,
+  "review": "single retrospective reviewer; wording is not a new accuracy metric"
+}

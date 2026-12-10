@@ -1,0 +1,27 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.29s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.21s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.17s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.15s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.17s/it]
+/home/salty-sugar/codex-projects/react-dpo-agent/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/home/salty-sugar/codex-projects/react-dpo-agent/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.9` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/home/salty-sugar/codex-projects/react-dpo-agent/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:612: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+prefill_7_prior60 6 / 60
+prefill_7_prior60 12 / 60
+prefill_7_prior60 18 / 60
+prefill_7_prior60 24 / 60
+prefill_7_prior60 30 / 60
+prefill_7_prior60 36 / 60
+prefill_7_prior60 42 / 60
+prefill_7_prior60 48 / 60
+prefill_7_prior60 54 / 60
+prefill_7_prior60 60 / 60
+prefill_7_new60 6 / 60
+prefill_7_new60 12 / 60
+prefill_7_new60 18 / 60
+prefill_7_new60 24 / 60
+prefill_7_new60 30 / 60
+prefill_7_new60 36 / 60
+prefill_7_new60 42 / 60
+prefill_7_new60 48 / 60
+prefill_7_new60 54 / 60
+prefill_7_new60 60 / 60

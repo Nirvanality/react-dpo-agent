@@ -1,0 +1,24 @@
+test_polar_prefix_only_applies_to_polar_questions (test_answer_policy.PolicyTests) ... ok
+test_supplement_uses_unseen_documents_and_no_labels (test_answer_policy.PolicyTests) ... ok
+test_msagent_schema_and_malformed_record (test_course.CourseTests) ... ok
+test_nonconsecutive_loop_and_decision_target (test_course.CourseTests) ... ok
+test_only_runtime_can_supply_observations (test_course.CourseTests) ... ok
+test_primary_failure_and_clean_success (test_course.CourseTests) ... ok
+test_adds_only_missing_evidence_and_follows_title_mention (test_evidence_completion.EvidenceCompletionTests) ... ok
+test_extracts_last_answer_line_and_keeps_raw_generation (test_evidence_completion.EvidenceCompletionTests) ... ok
+test_grpo_group_and_kl (test_optional.OptionalTests) ... ok
+test_no_unopened_body_or_answer_in_reward_features (test_optional.OptionalTests) ... ok
+test_original_reward_observations_come_only_from_executor (test_optional.OptionalTests) ... ok
+test_reranking_and_invalid_proposals (test_optional.OptionalTests) ... ok
+test_agent_records_repetition_and_reader_only_sees_opened_text (test_passage_policy.PassagePolicyTests) ... ok
+test_each_preference_changes_an_executable_action (test_passage_policy.PassagePolicyTests) ... ok
+test_missing_or_failed_observations_keep_original_answer (test_reader.ReaderTests) ... ok
+test_only_retrieved_titles_are_expanded (test_reader.ReaderTests) ... ok
+test_counterfactual_branch_does_not_mutate_shared_prompt (test_refinement.RefinementTests) ... ok
+test_sentence_window_matches_reader_including_partial_sentence (test_refinement.RefinementTests) ... ok
+test_signature_grade_distinguishes_wrong_value_and_invalid_key (test_refinement.RefinementTests) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.077s
+
+OK

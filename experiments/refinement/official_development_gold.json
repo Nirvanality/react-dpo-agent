@@ -1,0 +1,390 @@
+[
+  {
+    "_id": "5a728f015542991f9a20c4e4",
+    "answer": "Martin Ingerman",
+    "supporting_facts": [
+      [
+        "Zork: Grand Inquisitor",
+        2
+      ],
+      [
+        "Marty Ingels",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ae5a0765542992663a4f1fb",
+    "answer": "1926",
+    "supporting_facts": [
+      [
+        "Comhairle na dTeachtaí",
+        4
+      ],
+      [
+        "Éamon de Valera",
+        2
+      ]
+    ]
+  },
+  {
+    "_id": "5ade03c65542990dbb2f7f2e",
+    "answer": "Israeli-American",
+    "supporting_facts": [
+      [
+        "Dictator game",
+        0
+      ],
+      [
+        "Daniel Kahneman",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ab5499e5542992aa134a295",
+    "answer": "1963",
+    "supporting_facts": [
+      [
+        "Luke Clark",
+        0
+      ],
+      [
+        "Luke Clark",
+        1
+      ],
+      [
+        "Curzon Ashton F.C.",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5a7fc5c25542992e7d278d6a",
+    "answer": "110 km2",
+    "supporting_facts": [
+      [
+        "Wyee Point, New South Wales",
+        0
+      ],
+      [
+        "Lake Macquarie (New South Wales)",
+        0
+      ],
+      [
+        "Lake Macquarie (New South Wales)",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5a77a3905542992a6e59df40",
+    "answer": "The 1997–98 Kentucky Wildcats men's basketball team",
+    "supporting_facts": [
+      [
+        "1997–98 UCLA Bruins men's basketball team",
+        0
+      ],
+      [
+        "1997–98 UCLA Bruins men's basketball team",
+        2
+      ],
+      [
+        "1997–98 Kentucky Wildcats men's basketball team",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a77a15b5542995d83181226",
+    "answer": "Ottoman corsairs",
+    "supporting_facts": [
+      [
+        "Torra di Tizzà",
+        1
+      ],
+      [
+        "Barbary pirates",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a8b2ccf55429971feec4665",
+    "answer": "Summer Magic",
+    "supporting_facts": [
+      [
+        "Summer Magic",
+        0
+      ],
+      [
+        "Around the World in 80 Days (2004 film)",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ade1f1c55429939a52fe82d",
+    "answer": "John McClane",
+    "supporting_facts": [
+      [
+        "Len Wiseman",
+        1
+      ],
+      [
+        "Live Free or Die Hard",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5abee70a5542994516f45476",
+    "answer": "Mistress of the Robes",
+    "supporting_facts": [
+      [
+        "Anne Innes-Ker, Duchess of Roxburghe",
+        0
+      ],
+      [
+        "Anne Innes-Ker, Duchess of Roxburghe",
+        1
+      ],
+      [
+        "John Spencer-Churchill, 7th Duke of Marlborough",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a800ca555429969796c1bac",
+    "answer": "Plato",
+    "supporting_facts": [
+      [
+        "The 50th Law",
+        0
+      ],
+      [
+        "The 50th Law",
+        1
+      ],
+      [
+        "Socrates",
+        0
+      ],
+      [
+        "Socrates",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5abc0aba55429959677d6a00",
+    "answer": "The Ed Sullivan Show",
+    "supporting_facts": [
+      [
+        "Ed Sullivan",
+        1
+      ],
+      [
+        "New York Daily News",
+        2
+      ]
+    ]
+  },
+  {
+    "_id": "5a8205b755429926c1cdadee",
+    "answer": "Wright brothers",
+    "supporting_facts": [
+      [
+        "Wright Model B",
+        0
+      ],
+      [
+        "Wright brothers",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5abe89dd55429976d4830b5d",
+    "answer": "Eduardo Kuno Becker Paz",
+    "supporting_facts": [
+      [
+        "Sex and Breakfast",
+        0
+      ],
+      [
+        "Kuno Becker",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a7e3c6e5542994959419937",
+    "answer": "Cleopatra",
+    "supporting_facts": [
+      [
+        "1963 in film",
+        0
+      ],
+      [
+        "The Birds (film)",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5a7b85c4554299294a54a9d7",
+    "answer": "Class A motorhome recreational vehicle",
+    "supporting_facts": [
+      [
+        "Blue Bird Wanderlodge",
+        0
+      ],
+      [
+        "Blue Bird Corporation",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ae3dcc05542991a06ce9a33",
+    "answer": "Las Vegas",
+    "supporting_facts": [
+      [
+        "Thomas Tull",
+        0
+      ],
+      [
+        "The Hangover",
+        0
+      ],
+      [
+        "The Hangover",
+        3
+      ]
+    ]
+  },
+  {
+    "_id": "5adebc9b554299728e26c79d",
+    "answer": "Wragby Road",
+    "supporting_facts": [
+      [
+        "Agnes Body",
+        0
+      ],
+      [
+        "Agnes Body",
+        1
+      ],
+      [
+        "Lincoln Christ's Hospital School",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5abe8aad55429976d4830b60",
+    "answer": "Kenneth John \"Kenny\" Ortega (born April 18, 1950) is an American producer, director, and choreographer.",
+    "supporting_facts": [
+      [
+        "Kenny Ortega",
+        0
+      ],
+      [
+        "Stanley Kubrick",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ac1a6bf5542991316484b8d",
+    "answer": "California",
+    "supporting_facts": [
+      [
+        "Glass Cloud",
+        0
+      ],
+      [
+        "Glass Cloud",
+        2
+      ],
+      [
+        "Of Mice &amp; Men (band)",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a8de5d55542995085b3734d",
+    "answer": "no",
+    "supporting_facts": [
+      [
+        "Even (band)",
+        0
+      ],
+      [
+        "Even (band)",
+        1
+      ],
+      [
+        "Even (band)",
+        2
+      ],
+      [
+        "Incubus (band)",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ab3b42c5542992ade7c6e4f",
+    "answer": "Chicago, IL",
+    "supporting_facts": [
+      [
+        "SoulStice",
+        0
+      ],
+      [
+        "SoulStice",
+        2
+      ],
+      [
+        "North by Northwest",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a8587dd5542997b5ce40000",
+    "answer": "Total Nonstop Action Wrestling",
+    "supporting_facts": [
+      [
+        "The Basham Brothers",
+        0
+      ],
+      [
+        "The Basham Brothers",
+        1
+      ],
+      [
+        "Doug Basham",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a8b2dc055429950cd6afc62",
+    "answer": "2009",
+    "supporting_facts": [
+      [
+        "Michael Bean",
+        1
+      ],
+      [
+        "The Imaginarium of Doctor Parnassus",
+        0
+      ]
+    ]
+  }
+]

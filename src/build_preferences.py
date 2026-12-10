@@ -12,7 +12,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.data.load_msagent import load_msagent
 from src.utils import get_logger, load_config, read_jsonl, resolve_path, setup_logging, write_jsonl
 
 log = get_logger("preferences")
@@ -35,7 +34,7 @@ def build_dpo_pairs(
 ) -> list[dict]:
     by_qid: dict[str, dict[str, list[dict]]] = defaultdict(lambda: {"chosen": [], "rejected": []})
     for t in trajectories:
-        if t.get("failure_type") is None:  # 干净成功
+        if t.get("success") and t.get("failure_type") is None:
             by_qid[t["question_id"]]["chosen"].append(t)
         elif t.get("failure_type") in REJECTED_TYPES:
             by_qid[t["question_id"]]["rejected"].append(t)
@@ -110,6 +109,7 @@ def main() -> None:
     if cfg["preferences"].get("supplement_msagent"):
         msagent_path = resolve_path(args.config, cfg, "msagent_file")
         if Path(msagent_path).exists():
+            from src.data.load_msagent import load_msagent
             msagent_convs = load_msagent(msagent_path, num=5000)  # 仅取少量用于 SFT 预热，避免全量 598k
     sft = build_sft_examples(trajectories, msagent_convs)
     write_jsonl(resolve_path(args.config, cfg, "sft_file"), sft)

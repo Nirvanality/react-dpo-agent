@@ -1,0 +1,5 @@
+﻿arm,strict_arithmetic_12,single_number_12,calculator_12,schema_strict_72,choose_24,repair_24,validate_24,leading_verdict_24,false_accept_12
+7base,8,11,12,47,23,24,0,14,10
+7dpo,4,12,12,46,23,23,0,13,11
+14base,0,4,12,41,19,22,0,13,11
+14dpo,8,12,12,40,19,21,0,13,11

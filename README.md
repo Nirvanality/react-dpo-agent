@@ -1,177 +1,98 @@
-# react-dpo-agent
+# 基于 DPO 偏好优化的 ReAct 工具调用智能体
 
-基于 **DPO 偏好优化** 的 **ReAct 工具调用智能体**（多跳问答场景）。
+面向多跳问答的课程实验。Qwen2.5-7B-Instruct 在每题给定的维基百科候选段落内调用 BM25 检索或计算器。系统执行动作、写入 Observation 并记录完整轨迹。我们在同一题上采集成功与失败两种结果，优化模型下一轮的回复，再用独立题目检验准确率和工具使用。
 
-核心目标：先跑出基础 ReAct 智能体的失败画像（工具幻觉 / 无效循环调用 / 参数填写错误），再把「成功轨迹」当正样本、「失败/幻觉轨迹」当负样本，用 DPO 对齐出更会选工具、更少乱调用工具的 Agent，并与「原始未对齐 ReAct」做基线对比、对 DPO 超参 **β** 做消融实验。
+## 实验总览
 
----
+最终完整 ReAct 配置采用 Qwen2.5-7B-Instruct 和动作 DPO，β=0.1。预先锁定的 120 道新题上，成功率从 39.2% 提高到 51.7%，平均工具调用从 2.31 次降到 1.73 次。下表各行沿用各自实验的题目和推理流程。[14 页实验报告](deliverables/实验报告.pdf) · [21 页汇报 PPT](deliverables/课程汇报.pptx)
 
-## 0. 推荐服务器配置（AutoDL，低成本够用版）
-
-7B 模型用 QLoRA 做 DPO，24GB 显存即可，不需要 A100。
-
-- **GPU：RTX 4090（24GB，约 1.5~2 元/小时）**，更省可选 **RTX 3090（24GB，约 1.1~1.4 元/小时）**。
-  - 不要选 3080(10G)/2080Ti(11G)：7B 模型 QLoRA DPO 需约 12~16GB 显存，装不下；
-  - 不要选 P40(24G)：Pascal 老架构，无 BF16、bitsandbytes 支持差、训练极慢。
-- **内存：24GB+**（4090/3090 实例通常自带 40~48GB）。
-- **CPU：12 核以上**。
-- **磁盘：系统盘 30~50GB + 数据盘 100GB**（模型约 15GB + HotpotQA 约 46MB + 各 β 的 LoRA checkpoint，100GB 够用）。
-- **镜像：PyTorch 2.1/2.3 + CUDA 12.x + Python 3.10**（AutoDL 平台里选带 PyTorch 的镜像即可）。
-
-省钱建议：
-- 先用「无卡模式」（几乎免费）上传代码、装依赖、下模型/数据、改配置；
-- 跑实验再开 4090/3090，按小时计费，跑完立刻关机；
-- 先 `--num 5` 冒烟测试跑通，再 `--num 200` 正式跑，避免开着 GPU 反复试错烧钱。
-
-显存小坑预案：
-- vLLM 报 OOM：把启动命令的 `--max-model-len 8192` 改成 `4096`，或把 config 的 `inference.backend` 改成 `transformers`；
-- DPO 训练 OOM：把 config 的 `dpo.max_length` 从 2048 降到 1536。
-
----
-
-## 1. 项目结构
-
-```
-react-dpo-agent/
-├── README.md
-├── requirements.txt
-├── configs/
-│   └── config.yaml            # 全局配置(路径/模型/推理/Agent/失败判定/偏好/DPO/评测/消融)
-├── src/
-│   ├── __init__.py
-│   ├── utils.py               # 日志、EM/F1、JSON 读写、config 加载、路径解析
-│   ├── prompts.py             # System Prompt + few-shot 示例
-│   ├── tools.py               # 工具定义: search(检索) / calculator(计算器)
-│   ├── retriever.py           # 单题 HotpotQA 段落的极简 BM25 检索器
-│   ├── parser.py              # 解析 Thought/Action/Final Answer + 循环检测
-│   ├── backend.py             # 推理后端: vLLM(OpenAI 兼容) / transformers(含 LoRA adapter)
-│   ├── agent.py               # ReAct 主循环 + Trajectory 数据结构
-│   ├── data/
-│   │   ├── __init__.py
-│   │   ├── load_hotpotqa.py   # 加载 HotpotQA distractor JSON
-│   │   └── load_msagent.py    # 加载 MSAgent-Bench JSONL
-│   ├── collect_trajectories.py# 采集轨迹(必做①)
-│   ├── failure_analysis.py    # 失败分类与统计(必做①产出)
-│   ├── build_preferences.py   # 构造 DPO 偏好对(必做②)
-│   ├── train_dpo.py           # TRL DPO 训练(必做③)
-│   ├── evaluate.py            # 评测 + 指标统计(必做③④)
-│   └── ablation.py            # β 消融实验(必做④)
-└── scripts/
-    ├── setup.sh               # 建环境 + 装依赖
-    ├── download_model.sh      # 下载模型(ModelScope 镜像)
-    ├── download_data.py       # 下载数据集(HF/ModelScope 镜像)
-    └── run_pipeline.sh        # 一键流水线
-```
-
----
-
-## 2. 两个数据集的角色（不用二选一）
-
-| 数据集 | 角色 | 用途 |
+| 研究问题 | 同条件比较 | 记录与复现 |
 |---|---|---|
-| **HotpotQA** | **任务 + 评测** | 多跳问答题目，Agent 在上面跑，用 EM/F1 判成功；“评测规模”=从 HotpotQA 取多少条题 |
-| **MSAgent-Bench** | **轨迹格式参考 + 补充正样本** | 通用工具调用对话轨迹，统一 action 格式；可选地作为 SFT 冷启动正样本 |
+| 如何从失败中学习工具动作？ | 早期 17 对同题成功／失败轨迹；主模型使用 292 对同状态动作偏好，含模型采样和实际工具执行。 | [偏好样本说明](deliverables/偏好样本说明.md) |
+| 主模型对 β 是否敏感？ | 原始 7B、β=0.01、0.1、0.5 分别答对 47、49、62、56 题（各 120 题）。0.1 对 0.01 的 Holm p=0.0482，对 0.5 为 0.2379。四组未知工具调用均为零。 | [消融与失败统计](deliverables/主模型β消融.md) |
+| 增大模型能否改善完整 ReAct？ | 另一组 60 题上，7B 原始／DPO 为 24／31，第二个训练种子为 30；14B 原始／DPO 为 10／24。 | [规模、种子与延迟](deliverables/模型规模对照.md) |
+| 检索与阅读分别贡献多少？ | 同一组 60 题，14B 阅读全部 10 段答对 39 题；配 PRM 平均读 2.12 段答对 37 题。 | [选段与阅读器对照](experiments/scale/readers.csv) |
+| 过程评分和 GRPO 有何作用？ | 在选段任务的另一组 120 题上，DPO 加 PRM 后取齐支撑文档从 80 题增至 97 题，答对从 65 增至 66；单用 GRPO 答对 63 题。 | [逐步评分与案例](deliverables/选做实验.md) |
+| 能否迁移到其他工具？ | 审计 MSAgent-Bench dev 的 360 段对话，并从其中 24 段构造 72 项工具选择、参数修复与校验任务。 | [工具签名诊断](deliverables/四项改进实验.md) |
 
-**必做阶段只依赖 HotpotQA**；MSAgent-Bench 用于格式参考和选做的 SFT 预热。
+逐题结果、调用轨迹和训练配置在 `experiments/`。13 套最终 LoRA 权重按实验分组下载，解压到项目根目录即可恢复各组的相对路径。索引列出每套权重的字节数与 SHA-256。[下载 LoRA 权重](https://github.com/Nirvanality/react-dpo-agent/releases/tag/course-experiments-v1) · [权重索引](experiments/adapter_weights.json)
 
----
+[基线与动作实验](deliverables/基线与动作实验.md)整理了五档 β、对齐前后的同流程比较，以及两批新增留出题上的动作 DPO、SFT、固定检索和全文阅读实验。实验代码和逐题结果均已收录。
 
-## 3. 安装与下载（AutoDL 服务器，走国内镜像）
+[选做实验](deliverables/选做实验.md)给出逐步过程奖励模型（PRM）、实际训练的 GRPO adapter，以及与 DPO 在 120 道新题上的同条件对照。新题推理和原始轨迹逐步评分都可以单独运行。
+
+## 交付物
+
+[主模型 β 消融](deliverables/主模型β消融.md)在独立锁定的 120 道 HotpotQA 题上比较原始 7B 和三档动作 DPO。三档使用相同的 292 对偏好，β=0.1 复用原权重。表内同时列出成功率、工具幻觉、循环、参数错误和平均调用次数。[两套偏好数据的来源与实例](deliverables/偏好样本说明.md)
+
+[模型规模对照](deliverables/模型规模对照.md)比较 Qwen2.5 的 7B 与 14B，包含相同偏好数据上的训练、随机种子复核、六种证据来源与两种阅读器的交叉评测，以及计算器、工具签名和单题时延。逐题结果、协议和资源测量位于 `experiments/scale/`。
+
+[四项改进实验](deliverables/四项改进实验.md)包含同状态可执行动作偏好与新 ReAct 权重的对照、34 道错题的逐句审阅、固定 PRM 后的选段器对照，以及五档 β 在 ModelScope 工具选择、参数修复和草案校验上的表现。新增逐题记录和配对统计位于 `experiments/refinement/`。
+
+- `deliverables/` 包含中文实验报告 PDF、可编辑汇报 PPTX 和偏好样本说明。
+- `experiments/course/` 包含实验协议与题号、原始逐题轨迹、偏好对、实际训练样本、四组评测逐题答案、失败统计、消融表和训练日志。可在无 GPU 的环境重新计算结果。
+- `results/` 保留[上游版本 8e47369](https://github.com/Nirvanality/react-dpo-agent/tree/8e47369be4e50478b54e5418b9ad49668b76857d)的历史结果。其 200 题失败画像和五档 β 汇总仅作背景。课程实验有自己的协议和逐题记录。
+
+新增的[成功率改进实验](deliverables/成功率改进实验.md)比较了答案格式、选择性复核与补充检索，含独立的 64 题逐题对照、推理开销和运行命令。
+
+## 继承与本次改动
+
+上游已经实现 BM25、计算器、ReAct 循环、轨迹分类、DPOTrainer 和 β 扫描。本次保留这些实现与历史汇总，补齐缺失的数据加载器，把同一 ReAct 循环用于批量推理，并增加可核查的独立题号划分与同题重采样。先导实验的 7 条轨迹保留在提交目录中。
+
+原始模型经常在输出 Action 后自行续写 Observation。课程实验保留这些采集原文以便审计，将偏好目标截到实际动作边界；四组留出评测均采用相同的严格轮次边界。MSAgent-Bench 的开发集用于核对 API 名与参数键，所有外部调用记录均按文本处理。
+
+## 复核结果
+
+在项目根目录运行。汇总脚本仅用 Python 3.10 标准库，核验题号分离、各组评测题顺序和偏好 ID 后，从原始 JSONL 重算各表。
 
 ```bash
-# 1) 上传本目录到服务器后，cd 到项目根目录
-cd react-dpo-agent
-
-# 2) 建环境 + 装依赖
-bash scripts/setup.sh
-conda activate react-dpo    # 或 source activate react-dpo
-
-# 3) 下载模型（ModelScope 镜像）
-bash scripts/download_model.sh /mnt/models/Qwen2.5-7B-Instruct
-
-# 4) 下载数据集（HotpotQA 走 HF 镜像；MSAgent-Bench 走 ModelScope 镜像，选做）
-python scripts/download_data.py
-# python scripts/download_data.py --msagent   # 选做时再加
-
-# 5) 起 vLLM（推理后端）
-vllm serve /mnt/models/Qwen2.5-7B-Instruct \
-  --served-model-name Qwen2.5-7B-Instruct \
-  --api-key token-abc123 \
-  --max-model-len 8192
+python -m scripts.summarize_study experiments/course
 ```
 
-改 `configs/config.yaml`：把 `paths.hotpotqa_file` 指向 `data/hotpot_dev_distractor_v1.json`（默认已是），`paths.models_dir` 与 `model.name` 改成你的模型路径。
+| 文件 | 内容 |
+|---|---|
+| `protocol.json` | 训练、留出与先导题号，软件参数、数据指纹和实验源码指纹 |
+| `training_trajectories.jsonl` | 用于筛选训练偏好的所有保留轨迹，含原始对话与分类 |
+| `preferences.jsonl` / `decisions.jsonl` | 一题一对的完整偏好轨迹 / 首个分歧助手回复 |
+| `baseline.jsonl` / `beta_*.jsonl` | 原始 ReAct 与各 adapter 的留出题轨迹 |
+| `ablation.csv` / `paired_predictions.csv` | 正确率、工具行为指标与逐题配对比较 |
+| `failures.csv` / `failure_examples.json` | 互斥主失败类型的计数、分母与真实对话案例 |
+| `msagent_audit.json` | 第二数据集的调用结构审计 |
+| `capture.log` / `study.log` | 采集进度、DPO 损失、训练参数更新和逐组评测记录 |
+| `model_files.json` / `adapter_manifest.json` | 基座权重来源、文件指纹、各 β 的 17 步训练记录与 adapter SHA-256 |
 
----
+## 从数据生成新实验
 
-## 4. 跑实验（所有命令在项目根目录执行）
+已验证环境为 Linux、RTX 3090 24 GB、Python 3.10、Torch 2.1.2+cu121、Transformers 4.46.3、TRL 0.12.1、PEFT 0.13.2。模型下载路径可自行选择。已有模型或数据的步骤可以跳过。
 
 ```bash
-# 必做① 采集轨迹(先小规模 smoke test)
-python -m src.collect_trajectories --config configs/config.yaml --num 5
-python -m src.collect_trajectories --config configs/config.yaml --num 200   # 正式
-
-# 必做① 失败分类统计(产出 CSV/MD + 各类失败案例)
-python -m src.failure_analysis --config configs/config.yaml
-
-# 必做② 构造偏好对
-python -m src.build_preferences --config configs/config.yaml
-
-# 必做③ DPO 训练
-python -m src.train_dpo --config configs/config.yaml
-
-# 必做③④ 评测(原始基线 vs DPO 后)
-python -m src.evaluate --config configs/config.yaml --num 100                       # 原始 ReAct 基线
-python -m src.evaluate --config configs/config.yaml --num 100 --adapter outputs/dpo_models/beta_0.1   # DPO 后
-
-# 必做④ β 消融
-python -m src.ablation --config configs/config.yaml
-
-# 一键流水线
-bash scripts/run_pipeline.sh
+python -m pip install -r requirements.txt
+bash scripts/download_model.sh /path/to/Qwen2.5-7B-Instruct
+python scripts/download_data.py --msagent-dev
+MODEL_DIR=/path/to/Qwen2.5-7B-Instruct STUDY_DIR=experiments/new_run \
+  bash scripts/run_pipeline.sh configs/config.yaml \
+  --collection-dir experiments/course
+python -m unittest discover -s tests -v
 ```
 
-> 提示：评测「原始未对齐 ReAct」与「DPO 后 ReAct」必须用**同一套题目、同一套 prompt、同一套评测脚本**，只换模型权重。评测脚本已统一口径。
+上面的命令复用交付的整批训练轨迹，重新训练并评测。若要从采集开始，用 `--pilot experiments/course/pilot_trajectories.jsonl` 替换 `--collection-dir experiments/course`，仅复用覆盖 5 道题的 7 条先导轨迹。两个选项都省略则全部重新采样。MSAgent-Bench dev 与 HotpotQA validation 下载后核验 SHA-256。可用 `HOTPOT_FILE`、`MSAGENT_DEV` 覆盖路径。复现过程在同一进程依次加载各模型，评测均采用 4-bit Transformers 后端。服务器上的 adapter 位于项目的 `course_final/experiments/course/adapters/beta_*/`，提交目录包含训练代码与结果。模型权重单独保存在服务器。
 
----
+默认从 HotpotQA distractor **验证集**随机排序后的题目中取 32 道采集题和 24 道内部留出题，排除早期已看过的 2 道评测题；这些题均有公开答案。种子为 42。使用 `--collect`、`--test`、`--batch` 和 `--betas` 可改变规模，例如 `--betas 0.01 0.1 0.5`。改变协议时使用新输出目录。每个阶段按批次落盘，中断后在输入、源码及参数一致时可沿用原输出目录继续。抽样及量化结果可能随软硬件变化。
 
-## 5. 跑完后需要提交给分析方的数据结果
+## 方法与实现位置
 
-跑完上面的实验后，`outputs/` 下会生成结果文件。请把以下文件**下载回本地并整理到一个文件夹**，把文件夹路径（或文件内容）交给分析方：
-
-| 结果文件 | 用于生成什么 |
+| 模块 | 实现 |
 |---|---|
-| `outputs/results/failure_stats.csv`（含 .md） | 失败案例统计 |
-| `outputs/results/failure_examples.json` | 各类失败案例样例 |
-| `outputs/results/summary_baseline.json` | 原始 ReAct 基线指标 |
-| `outputs/results/summary_dpo.json` | DPO 后 ReAct 指标（基线对比） |
-| `outputs/results/ablation_table.csv`（含 .md） | β 消融实验表 |
-| `outputs/preferences/preferences.jsonl` | 偏好样本说明（数量/分布） |
-| （可选）`outputs/trajectories/trajectories.jsonl` | 更细的轨迹分析 |
+| 检索、计算与交互 | `src/retriever.py`、`tools.py`、`parser.py`、`agent.py`。同一动作和参数在历史中出现三次即触发循环判定。重复调用未知工具会同时计入幻觉与循环，互斥主失败类型按现有优先级记为循环。每题最多 8 轮。 |
+| 采样与配对 | `src/course_study.py` 复用同一 ReAct 状态机批量采集，使用温度 0、0.7、0.9 补齐同题轨迹；`src/build_preferences.py` 选择本题第一对干净成功与失败。 |
+| DPO | `src/train_dpo.py` 通过 TRL 与 PEFT 训练 adapter。课程入口保留完整轨迹，把共同上下文后的首个不同助手回复作为训练目标，避免把检索器文本作为模型的生成目标。 |
+| 评测与审计 | `src/failure_analysis.py` 汇总主失败类型。`scripts/summarize_study.py` 另算含任一缺陷事件的轨迹占比。`scripts/audit_msagent.py` 将记录中的调用与当前对话提供的工具签名核对。 |
 
-**如何取回本地**：在 AutoDL 上用 JupyterLab 的文件管理器下载这些文件，或用 `scp -P <端口> root@<实例域名>:/root/react-dpo-agent/outputs/... <本地目录>`、或用 `oss cp` 传对象存储再下载。文件都很小（几十 KB~几 MB），直接下载即可。
+`src.collect_trajectories`、`src.collect_pref_pairs`、`src.collect_pref_rejected`、`src.evaluate` 与 `src.ablation` 保留上游单阶段接口。上游脚本各自依赖配置中的数据路径；交付报告采用 `src.course_study` 的独立留出协议。单独使用旧接口时须自行分离采集题与评测题。
 
----
+## 调研资料
 
-## 6. 关键设计说明
-
-- **Action 格式**：`Action: tool_name[args]`（如 `Action: search[birth year of X]`、`Action: calculator[(2018-1990)*2]`），`Final Answer: ...` 结尾。
-- **失败分类口径**（`agent.py` / `failure_analysis.py`）：
-  - **幻觉 hallucination**：调用了不存在的工具；
-  - **循环调用 repeated_call**：相同 `(tool, args)` 连续重复达到 `max_repeat` 次；
-  - **参数错误 param_error**：工具名合法但参数非法（如计算器非算术表达式、检索空查询）；
-  - **max_steps / no_final / wrong_answer**：步数用尽 / 无 Final Answer / 答案错误。
-- **成功与「干净成功」**：`success`=答案正确；DPO 正样本只取**干净成功**（答案正确且全程无幻觉/循环/参数错误），避免把「蒙对答案但乱调用工具」的轨迹当正样本。
-- **DPO 数据格式**：`{prompt:[system,user], chosen:[...], rejected:[...]}`，TRL 会自动套用 chat template。
-
----
-
-## 7. 交付物对应关系
-
-| 交付物 | 来源 |
-|---|---|
-| 完整 Agent + DPO 代码 | 本仓库全部源码 |
-| 偏好样本说明 | `outputs/preferences/` + 报告中的构造规则说明 |
-| 失败案例统计 | `outputs/results/failure_stats.csv/.md` + `failure_examples.json` |
-| 消融实验表格 | `outputs/results/ablation_table.csv` |
-| 报告 / PPT | 基于上述产出汇总撰写 |
+- Yao 等，《ReAct: Synergizing Reasoning and Acting in Language Models》，ICLR 2023。[论文](https://arxiv.org/abs/2210.03629)
+- Rafailov 等，《Direct Preference Optimization》，NeurIPS 2023。[论文](https://arxiv.org/abs/2305.18290) · [TRL 0.12.1 文档](https://huggingface.co/docs/trl/v0.12.1/en/dpo_trainer)
+- Yang 等，《HotpotQA》，EMNLP 2018。[论文](https://arxiv.org/abs/1809.09600)
+- ModelScope，《MSAgent-Bench》数据集说明。[数据卡](https://www.modelscope.cn/datasets/iic/MSAgent-Bench/summary)

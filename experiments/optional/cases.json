@@ -1,0 +1,404 @@
+[
+  {
+    "control": "dpo_raw",
+    "candidate": "grpo_raw",
+    "direction": 1,
+    "id": "5a79258a55429974737f79a8",
+    "question": "In the seventh-largest country in Africa, what is the oil prodcution of the city at the mouth of the Congo River?",
+    "gold": "1200000 oilbbl/d",
+    "support": [
+      "Angola",
+      "Soyo"
+    ],
+    "before": {
+      "answer": "not specified",
+      "end": "repeated",
+      "titles": [
+        "Angola",
+        "Geography of the Democratic Republic of the Congo"
+      ],
+      "steps": [
+        {
+          "proposed": "OPEN 8",
+          "action": "OPEN 8",
+          "score": 0.11892683578039354
+        },
+        {
+          "proposed": "OPEN 9",
+          "action": "OPEN 9",
+          "score": 0.29588556883386724
+        },
+        {
+          "proposed": "OPEN 9",
+          "action": "OPEN 9",
+          "score": 9.054775221061338e-05
+        }
+      ]
+    },
+    "after": {
+      "answer": "1200000 oilbbl/d",
+      "end": "repeated",
+      "titles": [
+        "Geography of the Democratic Republic of the Congo",
+        "Soyo"
+      ],
+      "steps": [
+        {
+          "proposed": "OPEN 9",
+          "action": "OPEN 9",
+          "score": 0.27747155079852237
+        },
+        {
+          "proposed": "OPEN 2",
+          "action": "OPEN 2",
+          "score": 0.10678597080053398
+        },
+        {
+          "proposed": "OPEN 2",
+          "action": "OPEN 2",
+          "score": 0.0024966602720950084
+        }
+      ]
+    }
+  },
+  {
+    "control": "dpo_raw",
+    "candidate": "grpo_raw",
+    "direction": -1,
+    "id": "5a8ad6db55429950cd6afba7",
+    "question": "What field of study is related to Ovamir Anjum's work and is known as Islamic mysticism?",
+    "gold": "Sufism",
+    "support": [
+      "Ovamir Anjum",
+      "Sufism"
+    ],
+    "before": {
+      "answer": "Sufism",
+      "end": "stop",
+      "titles": [
+        "Ovamir Anjum",
+        "Sufism"
+      ],
+      "steps": [
+        {
+          "proposed": "OPEN 6",
+          "action": "OPEN 6",
+          "score": 0.873264086091339
+        },
+        {
+          "proposed": "OPEN 8",
+          "action": "OPEN 8",
+          "score": 0.9727636850087876
+        },
+        {
+          "proposed": "STOP",
+          "action": "STOP",
+          "score": 0.7874333201810788
+        }
+      ]
+    },
+    "after": {
+      "answer": "Islamic mysticism",
+      "end": "repeated",
+      "titles": [
+        "Sufism",
+        "Irfan",
+        "Ovamir Anjum"
+      ],
+      "steps": [
+        {
+          "proposed": "OPEN 8",
+          "action": "OPEN 8",
+          "score": 0.18751222819836777
+        },
+        {
+          "proposed": "OPEN 1",
+          "action": "OPEN 1",
+          "score": 0.10556894096736087
+        },
+        {
+          "proposed": "OPEN 6",
+          "action": "OPEN 6",
+          "score": 0.9657741707494665
+        },
+        {
+          "proposed": "OPEN 1",
+          "action": "OPEN 1",
+          "score": 0.0003144263608544452
+        }
+      ]
+    }
+  },
+  {
+    "control": "dpo_raw",
+    "candidate": "dpo_prm",
+    "direction": 1,
+    "id": "5a8c5b635542996e8ac88a75",
+    "question": "Which breed, Chinese Chongqing Dog or Kanni, is used for hunting?",
+    "gold": "Kanni",
+    "support": [
+      "Chinese Chongqing Dog",
+      "Kanni"
+    ],
+    "before": {
+      "answer": "Chinese Chongqing Dog",
+      "end": "repeated",
+      "titles": [
+        "German Spaniel",
+        "Kanni",
+        "Chinese Chongqing Dog"
+      ],
+      "steps": [
+        {
+          "proposed": "OPEN 10",
+          "action": "OPEN 10",
+          "score": 0.034627965633618654
+        },
+        {
+          "proposed": "OPEN 1",
+          "action": "OPEN 1",
+          "score": 0.9976316117563009
+        },
+        {
+          "proposed": "OPEN 2",
+          "action": "OPEN 2",
+          "score": 0.9822151259933626
+        },
+        {
+          "proposed": "OPEN 1",
+          "action": "OPEN 1",
+          "score": 0.033656744804529015
+        }
+      ]
+    },
+    "after": {
+      "answer": "Kanni",
+      "end": "stop",
+      "titles": [
+        "Kanni",
+        "Chinese Chongqing Dog"
+      ],
+      "steps": [
+        {
+          "proposed": "OPEN 10",
+          "action": "OPEN 1",
+          "score": 0.9972433868321365
+        },
+        {
+          "proposed": "OPEN 2",
+          "action": "OPEN 2",
+          "score": 0.9918979980725982
+        },
+        {
+          "proposed": "STOP",
+          "action": "STOP",
+          "score": 0.9020305750668279
+        }
+      ]
+    }
+  },
+  {
+    "control": "dpo_raw",
+    "candidate": "dpo_prm",
+    "direction": -1,
+    "id": "5abbda84554299642a094b5b",
+    "question": "What is the ratio of flow velocity past a boundary to the local speed of sound for a Saab JAS 39 Gripen?",
+    "gold": "2",
+    "support": [
+      "Mach number",
+      "Saab JAS 39 Gripen"
+    ],
+    "before": {
+      "answer": "2",
+      "end": "repeated",
+      "titles": [
+        "Saab JAS 39 Gripen",
+        "Mach number",
+        "Industrigruppen JAS"
+      ],
+      "steps": [
+        {
+          "proposed": "OPEN 7",
+          "action": "OPEN 7",
+          "score": 0.9751445437599208
+        },
+        {
+          "proposed": "OPEN 6",
+          "action": "OPEN 6",
+          "score": 0.025415826490617636
+        },
+        {
+          "proposed": "OPEN 10",
+          "action": "OPEN 10",
+          "score": 0.09911024000515901
+        },
+        {
+          "proposed": "OPEN 10",
+          "action": "OPEN 10",
+          "score": 0.0003666990431733682
+        }
+      ]
+    },
+    "after": {
+      "answer": "Mach 2",
+      "end": "stop",
+      "titles": [
+        "Saab JAS 39 Gripen",
+        "Volvo RM12"
+      ],
+      "steps": [
+        {
+          "proposed": "OPEN 7",
+          "action": "OPEN 7",
+          "score": 0.9751445437599208
+        },
+        {
+          "proposed": "OPEN 6",
+          "action": "OPEN 5",
+          "score": 0.8773722087731577
+        },
+        {
+          "proposed": "OPEN 6",
+          "action": "STOP",
+          "score": 0.7912529249949416
+        }
+      ]
+    }
+  },
+  {
+    "control": "grpo_raw",
+    "candidate": "grpo_prm",
+    "direction": 1,
+    "id": "5a8ad6db55429950cd6afba7",
+    "question": "What field of study is related to Ovamir Anjum's work and is known as Islamic mysticism?",
+    "gold": "Sufism",
+    "support": [
+      "Ovamir Anjum",
+      "Sufism"
+    ],
+    "before": {
+      "answer": "Islamic mysticism",
+      "end": "repeated",
+      "titles": [
+        "Sufism",
+        "Irfan",
+        "Ovamir Anjum"
+      ],
+      "steps": [
+        {
+          "proposed": "OPEN 8",
+          "action": "OPEN 8",
+          "score": 0.18751222819836777
+        },
+        {
+          "proposed": "OPEN 1",
+          "action": "OPEN 1",
+          "score": 0.10556894096736087
+        },
+        {
+          "proposed": "OPEN 6",
+          "action": "OPEN 6",
+          "score": 0.9657741707494665
+        },
+        {
+          "proposed": "OPEN 1",
+          "action": "OPEN 1",
+          "score": 0.0003144263608544452
+        }
+      ]
+    },
+    "after": {
+      "answer": "Sufism",
+      "end": "stop",
+      "titles": [
+        "Ovamir Anjum",
+        "Sufism"
+      ],
+      "steps": [
+        {
+          "proposed": "OPEN 8",
+          "action": "OPEN 6",
+          "score": 0.873264086091339
+        },
+        {
+          "proposed": "OPEN 8",
+          "action": "OPEN 8",
+          "score": 0.9727636850087876
+        },
+        {
+          "proposed": "STOP",
+          "action": "STOP",
+          "score": 0.7874333201810788
+        }
+      ]
+    }
+  },
+  {
+    "control": "grpo_raw",
+    "candidate": "grpo_prm",
+    "direction": -1,
+    "id": "5a79258a55429974737f79a8",
+    "question": "In the seventh-largest country in Africa, what is the oil prodcution of the city at the mouth of the Congo River?",
+    "gold": "1200000 oilbbl/d",
+    "support": [
+      "Angola",
+      "Soyo"
+    ],
+    "before": {
+      "answer": "1200000 oilbbl/d",
+      "end": "repeated",
+      "titles": [
+        "Geography of the Democratic Republic of the Congo",
+        "Soyo"
+      ],
+      "steps": [
+        {
+          "proposed": "OPEN 9",
+          "action": "OPEN 9",
+          "score": 0.27747155079852237
+        },
+        {
+          "proposed": "OPEN 2",
+          "action": "OPEN 2",
+          "score": 0.10678597080053398
+        },
+        {
+          "proposed": "OPEN 2",
+          "action": "OPEN 2",
+          "score": 0.0024966602720950084
+        }
+      ]
+    },
+    "after": {
+      "answer": "No",
+      "end": "stop",
+      "titles": [
+        "Geography of the Democratic Republic of the Congo",
+        "Kasai River",
+        "Angola"
+      ],
+      "steps": [
+        {
+          "proposed": "OPEN 9",
+          "action": "OPEN 9",
+          "score": 0.27747155079852237
+        },
+        {
+          "proposed": "OPEN 2",
+          "action": "OPEN 1",
+          "score": 0.6970708459118705
+        },
+        {
+          "proposed": "OPEN 2",
+          "action": "OPEN 8",
+          "score": 0.92290415615136
+        },
+        {
+          "proposed": "OPEN 2",
+          "action": "STOP",
+          "score": 0.9631025351780987
+        }
+      ]
+    }
+  }
+]

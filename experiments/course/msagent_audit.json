@@ -1,0 +1,25 @@
+{
+  "dataset": "iic/MSAgent-Bench",
+  "split": "dev",
+  "sha256": "e74366586aac4655ae77c4284f5eb39f850ab354f7f9abb5f95521df9c677b49",
+  "dialogues": 360,
+  "counts": {
+    "declaration_parse_errors": 0,
+    "assistant_turns": 718,
+    "call_blocks": 812,
+    "matched_name_and_keys": 759,
+    "unmatched_declaration": 39,
+    "invalid_json": 14
+  },
+  "tool_calls": {
+    "modelscope_text-translation-zh2en": 114,
+    "modelscope_text-ner": 112,
+    "modelscope_video-generation": 106,
+    "modelscope_image-generation": 87,
+    "modelscope_speech-generation": 85,
+    "modelscope_text-address": 80,
+    "modelscope_text-translation-en2zh": 79,
+    "modelscope_text-ie": 76,
+    "modelscope_image-chat": 59
+  }
+}

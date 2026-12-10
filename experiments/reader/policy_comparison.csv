@@ -1,0 +1,7 @@
+﻿split,method,n,correct,em,f1,gained,lost,paired_exact_p,extra_generations
+diagnostic,original,24,11,0.4583333333333333,0.5923173436041084,0,0,1.0,0
+diagnostic,format_only,24,12,0.5,0.6256506769374417,1,0,1.0,0
+diagnostic,selective,24,13,0.5416666666666666,0.6586367880485527,2,0,0.5,5
+fresh,original,64,33,0.515625,0.6327194512862617,0,0,1.0,0
+fresh,format_only,64,34,0.53125,0.645740284619595,1,0,1.0,0
+fresh,selective,64,36,0.5625,0.6941750090187591,3,0,0.25,10

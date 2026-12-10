@@ -1,0 +1,151 @@
+[
+  {
+    "id": "5a867089554299211dda2b30",
+    "question": "Which magazine is published more often, Shonen Jump or Rolling Stone?",
+    "gold": "Rolling Stone",
+    "original": "Rolling Stone",
+    "sentence": "monthly",
+    "omitted_facts": []
+  },
+  {
+    "id": "5ae76c625542997ec272763e",
+    "question": "Which founder of Alcatraz East was born on March 31, 1956?",
+    "gold": "John Morgan",
+    "original": "John Morgan",
+    "sentence": "yes",
+    "omitted_facts": [
+      [
+        "Alcatraz East",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "5a806e01554299485f5985e5",
+    "question": "Who starred in the 1991 American action comedy film The Hard Way and was featured on the roster of Rawkus Records?",
+    "gold": "Mos Def",
+    "original": "Mos Def",
+    "sentence": "No",
+    "omitted_facts": [
+      [
+        "Mos Def",
+        0
+      ],
+      [
+        "Mos Def",
+        1
+      ],
+      [
+        "The Hard Way (1991 film)",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "5adf67e95542993344016c72",
+    "question": "Ferrari 360 was replaced by the sports car that debuted at what event?",
+    "gold": "2004 Paris Motor Show",
+    "original": "the 2004 Paris Motor Show",
+    "sentence": "Paris Motor Show",
+    "omitted_facts": [
+      [
+        "Ferrari 360",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "5a7a34bf5542994f819ef151",
+    "question": "In what NCAA division is the team Michael Beasley played basketball for in college?",
+    "gold": "Division I",
+    "original": "Division I",
+    "sentence": "NCAA Division I",
+    "omitted_facts": [
+      [
+        "Kansas State Wildcats men's basketball",
+        0
+      ]
+    ]
+  },
+  {
+    "id": "5a81f85d55429926c1cdadca",
+    "question": "The pilot and author of Highest Duty: My Search for What Really Matters was hired by which news station in 2011?",
+    "gold": "CBS News",
+    "original": "CBS News",
+    "sentence": "No",
+    "omitted_facts": [
+      [
+        "Chesley Sullenberger",
+        4
+      ],
+      [
+        "Highest Duty: My Search for What Really Matters",
+        0
+      ]
+    ]
+  },
+  {
+    "id": "5ade56ed5542997c77adee04",
+    "question": "Gérald Genta, a Swiss jewelllery designer, worked with what luxury Swiss watch manufacturer which was founded by American Watch,aker Florentine Ariosts Jones?",
+    "gold": "International Watch Co.",
+    "original": "International Watch Co.",
+    "sentence": "Audemars Piguet",
+    "omitted_facts": []
+  },
+  {
+    "id": "5ae136375542997b2ef7d12f",
+    "question": "what was the birth date of the poker player that wrote \"Super/System\"?",
+    "gold": "August 10, 1933",
+    "original": "August 10, 1933",
+    "sentence": "no",
+    "omitted_facts": [
+      [
+        "Doyle Brunson",
+        0
+      ],
+      [
+        "Joey Hawthorne",
+        0
+      ]
+    ]
+  },
+  {
+    "id": "5a8a423255429930ff3c0d30",
+    "question": "Dost Mohammad Khan was killed by a ruler who became the third king of what country?",
+    "gold": "Afghanistan",
+    "original": "Afghanistan",
+    "sentence": "no",
+    "omitted_facts": [
+      [
+        "Dost Mohammad Khan (Emir of Afghanistan)",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "5ae00a27554299025d62a3bb",
+    "question": "What Chinese company helped develop the aircraft that preceded the Chengdu J-7?",
+    "gold": "Chengdu Aircraft Corporation",
+    "original": "Chengdu Aircraft Corporation",
+    "sentence": "Chengdu Aircraft Corporation (CAC)",
+    "omitted_facts": [
+      [
+        "Chengdu J-7",
+        2
+      ]
+    ]
+  },
+  {
+    "id": "5ac264195542992f1f2b38a5",
+    "question": "Which song that John Kirby scored  is often the final piece of music played during an evening of revelry?",
+    "gold": "\"Loch Lomond\"",
+    "original": "Loch Lomond",
+    "sentence": "no",
+    "omitted_facts": [
+      [
+        "John Kirby (musician)",
+        1
+      ]
+    ]
+  }
+]

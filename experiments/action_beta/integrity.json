@@ -1,0 +1,32 @@
+{
+  "results": {
+    "ablation.csv": "8fda76b3541ade903ba8e92b843cc4bd75e33c2fdbed01fa1189e19a2375f9fb",
+    "failures.csv": "918bdd6cac569e1a9550ebd989c259078446ef77219305eeded65a614020674d",
+    "paired.csv": "af2794f5e32a990117d5d8d19daeff6b93840f75eb10c447b4b31c14bb9666b7",
+    "predictions.csv": "792a4cc7b27d4f71a5d2a985b649e340f8db79c564365f563049cc316cc8f774",
+    "protocol.json": "cc1debdd740c1ef5f6a3bcd643cd8808db7f5a9bf695142c456e75791fb7d3d9",
+    "react_0.01.jsonl": "c0aa7cd4de396281d10a7f71f81495687d9cada550bd5a5fca1d68a648a7ca33",
+    "react_0.1.jsonl": "78ca8f66f478f1df13c23b4896344dc7073e183cce15fe0d1ffb577b82be31dc",
+    "react_0.5.jsonl": "f7d0c27b60fad76a9731064ed1d3f1b402881f55f9b0cdb74b0d1dab622e8462",
+    "react_base.jsonl": "21142ec09ae815425fda51b409c46ea6d5e68f9f5f64fd9b41666a2a30c93bf3",
+    "run.log": "910490b487aab8d64eee5a1eee2f1e5e8f0add1338641169eb0a1727fa2d03f3",
+    "tests.log": "ca21395637523f888adbedb52824ccbbad87b5beb59100908d881ff2a7b60e02",
+    "training_0.01.json": "ebdab4a2e643223ead1a4650362fea5e367e73f2c32211f86c18b481e5c6df8f",
+    "training_0.5.json": "23727faaf044d598e4b24b876e887b910e2ab724db7ad51879ae0a5436d02ea0",
+    "training_settings.json": "9b41c483b7400ea667e20b5013a8b5341d0f5ed953eeeee4b2452afe1d4910cd"
+  },
+  "source": {
+    "src/agent.py": "43869e8762fe6d3ea5378d5607cf0af92de4f412e10c64925ed271dcd10f8059",
+    "src/train_dpo.py": "b3d3d8109c6b039a1d28d42b4a691cd7241b65834f0cabb35ff71873d53ffab9",
+    "src/parser.py": "fba4ab21f7c3720a8acbcb4d8b515b77d5e5d8f58139ecd0f6f2644cb8316175",
+    "src/backend.py": "26bb981c52d96ffbbb5256db7ddfea8a7bf3454fcc5edab41bc17ede8f53e3ea",
+    "scripts/action_beta.py": "81457395469ce64ae2cd4fd251672a52382c008efad28e50339765cbee61c2db",
+    "tests/test_course.py": "bf6ff3d7e2578c8342442d8007bc638b927570e72d66f1b48b3437c36518d81b",
+    "scripts/summarize_action_beta.py": "41a82cc620def53098eb850719816cd72107f58d71ba86b0eaec3464c6c34b41"
+  },
+  "weights": {
+    "experiments/action_beta/adapters/0.01/adapter_model.safetensors": "b69934a0dc504d5a9d8e66fbf91cde4a27da3cf2e9b6927372b8d76183775ffd",
+    "experiments/refinement/react_adapter/adapter_model.safetensors": "e38bc343ac38e9c9b4b768619616e089c895d34413ad551529f76be48e50c0bf",
+    "experiments/action_beta/adapters/0.5/adapter_model.safetensors": "71fd33b9c28b731cd60d07faed28bf47984d32cbe92c09b573bc09123ccd6d11"
+  }
+}

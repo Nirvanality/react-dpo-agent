@@ -1,0 +1,50 @@
+{
+  "7base -> 14base": {
+    "lost": {
+      "id": "5ab572ff5542992aa134a31b",
+      "question": "Who directed the film which starred Steve Cochran and the actor who played Sheriff Roy Coffee in \"Bonanza\"?",
+      "gold": "Louis King",
+      "before": "Louis King",
+      "after": "Louis King directed the film starring Steve Cochran and the actor who played Sheriff Roy Coffee in \"Bonanza\"."
+    },
+    "gained": {
+      "id": "5a7cbf93554299452d57b9f5",
+      "question": "Which constituent college of the University of Oxford endows four professorial fellowships for sciences including chemistry and pure mathematics?",
+      "gold": "Magdalen College",
+      "before": null,
+      "after": "Magdalen College"
+    }
+  },
+  "14base -> 14dpo": {
+    "gained": {
+      "id": "5ab572ff5542992aa134a31b",
+      "question": "Who directed the film which starred Steve Cochran and the actor who played Sheriff Roy Coffee in \"Bonanza\"?",
+      "gold": "Louis King",
+      "before": "Louis King directed the film starring Steve Cochran and the actor who played Sheriff Roy Coffee in \"Bonanza\".",
+      "after": "Louis King"
+    },
+    "lost": {
+      "id": "5a75abbb5542992d0ec05fd9",
+      "question": "Which auto club has sanctioned races run in California as well as Indianapolis?",
+      "gold": "United States Auto Club",
+      "before": "United States Auto Club",
+      "after": null
+    }
+  },
+  "sel7dpo_prm/reader7 -> sel7dpo_prm/reader14": {
+    "gained": {
+      "id": "5ae2b83c5542992decbdcd7f",
+      "question": "Typically how many pages were in the fiction magazine in which Robert E. Howard wrote in 1930s?",
+      "gold": "128 pages",
+      "before": "128",
+      "after": "128 pages"
+    },
+    "lost": {
+      "id": "5a7cbf93554299452d57b9f5",
+      "question": "Which constituent college of the University of Oxford endows four professorial fellowships for sciences including chemistry and pure mathematics?",
+      "gold": "Magdalen College",
+      "before": "Magdalen College",
+      "after": "No evidence provided in the passages directly answers which specific college endows four professorial fellowships for sciences including chemistry and pure mathematics. The information needed is missing from the given passages."
+    }
+  }
+}

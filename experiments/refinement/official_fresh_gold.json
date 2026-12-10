@@ -1,0 +1,974 @@
+[
+  {
+    "_id": "5adc9b7a5542994d58a2f679",
+    "answer": "American",
+    "supporting_facts": [
+      [
+        "Shani Gandhi",
+        0
+      ],
+      [
+        "Kelsea Ballerini",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ab438395542990594ba9bb9",
+    "answer": "Michael Seater",
+    "supporting_facts": [
+      [
+        "Vacation with Derek",
+        0
+      ],
+      [
+        "Life with Derek",
+        0
+      ],
+      [
+        "Life with Derek",
+        3
+      ]
+    ]
+  },
+  {
+    "_id": "5a867089554299211dda2b30",
+    "answer": "Rolling Stone",
+    "supporting_facts": [
+      [
+        "Shonen Jump (magazine)",
+        2
+      ],
+      [
+        "Rolling Stone",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a77101d5542994aec3b71d7",
+    "answer": "Kurt Vonnegut",
+    "supporting_facts": [
+      [
+        "Galápagos (novel)",
+        3
+      ],
+      [
+        "Kurt Vonnegut",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a7a4a1d5542990198eaf108",
+    "answer": "Marshal Pietro Badoglio",
+    "supporting_facts": [
+      [
+        "Italian Co-belligerent Navy",
+        0
+      ],
+      [
+        "Italian Co-belligerent Navy",
+        2
+      ],
+      [
+        "Pietro Badoglio",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ae0cddc55429945ae959459",
+    "answer": "35 people",
+    "supporting_facts": [
+      [
+        "National Firearms Agreement",
+        0
+      ],
+      [
+        "Port Arthur massacre (Australia)",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ae0bc185542993d6555ec29",
+    "answer": "Ben Savage",
+    "supporting_facts": [
+      [
+        "Penny Bae Bridges",
+        0
+      ],
+      [
+        "Penny Bae Bridges",
+        1
+      ],
+      [
+        "Boy Meets World",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ae76c625542997ec272763e",
+    "answer": "John Morgan",
+    "supporting_facts": [
+      [
+        "Alcatraz East",
+        3
+      ],
+      [
+        "John Morgan (lawyer)",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a84973e5542992a431d1a67",
+    "answer": "Gracie Mansion",
+    "supporting_facts": [
+      [
+        "Stokely Webster",
+        0
+      ],
+      [
+        "Stokely Webster",
+        1
+      ],
+      [
+        "Gracie Mansion",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a790d8f554299029c4b5eec",
+    "answer": "George Harrison",
+    "supporting_facts": [
+      [
+        "See Yourself",
+        0
+      ],
+      [
+        "Within You Without You",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ae0e0125542993d6555ec79",
+    "answer": "Pierre Louis Joseph Boulez",
+    "supporting_facts": [
+      [
+        "Ross Pople",
+        0
+      ],
+      [
+        "Ross Pople",
+        1
+      ],
+      [
+        "Pierre Boulez",
+        0
+      ],
+      [
+        "Pierre Boulez",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5a8c52685542995e66a475bb",
+    "answer": "Minnesota's 8th congressional district",
+    "supporting_facts": [
+      [
+        "We the People Amendment",
+        1
+      ],
+      [
+        "Rick Nolan",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a9087ac5542990a98493668",
+    "answer": "over sixty films",
+    "supporting_facts": [
+      [
+        "Comic Book Villains",
+        0
+      ],
+      [
+        "Michael Rapaport",
+        0
+      ],
+      [
+        "Michael Rapaport",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5ae2aa345542996483e64a25",
+    "answer": "San Francisco 49ers",
+    "supporting_facts": [
+      [
+        "Giovanni Carmazzi",
+        1
+      ],
+      [
+        "San Francisco 49ers",
+        0
+      ],
+      [
+        "San Francisco 49ers",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5aba7d8655429901930fa7ec",
+    "answer": "West Lafayette, Indiana",
+    "supporting_facts": [
+      [
+        "Joe Odom",
+        1
+      ],
+      [
+        "Purdue University",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ae7b6055542993210983f00",
+    "answer": "La Familia Michoacana",
+    "supporting_facts": [
+      [
+        "Carlos Rosales Mendoza",
+        0
+      ],
+      [
+        "Carlos Rosales Mendoza",
+        1
+      ],
+      [
+        "Osiel Cárdenas Guillén",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a7a9a2255429941d65f26eb",
+    "answer": "119 minutes",
+    "supporting_facts": [
+      [
+        "Kang Sung-yeon",
+        3
+      ],
+      [
+        "King and the Clown",
+        3
+      ]
+    ]
+  },
+  {
+    "_id": "5a8ccea555429941ae14deeb",
+    "answer": "Love at First Sting",
+    "supporting_facts": [
+      [
+        "Rock You Like a Hurricane",
+        1
+      ],
+      [
+        "Rock You Like a Hurricane",
+        2
+      ],
+      [
+        "Rock You Like a Hurricane",
+        3
+      ],
+      [
+        "Love at First Sting",
+        0
+      ],
+      [
+        "Love at First Sting",
+        2
+      ]
+    ]
+  },
+  {
+    "_id": "5a8563c05542997b5ce3fff4",
+    "answer": "yes",
+    "supporting_facts": [
+      [
+        "Chestnut",
+        0
+      ],
+      [
+        "Arenga",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ac1b8ee5542994d76dccedc",
+    "answer": "Levni Yilmaz",
+    "supporting_facts": [
+      [
+        "Lev Yilmaz",
+        0
+      ],
+      [
+        "Pamela B. Green",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a806e01554299485f5985e5",
+    "answer": "Mos Def",
+    "supporting_facts": [
+      [
+        "The Hard Way (1991 film)",
+        0
+      ],
+      [
+        "The Hard Way (1991 film)",
+        1
+      ],
+      [
+        "Mos Def",
+        0
+      ],
+      [
+        "Mos Def",
+        1
+      ],
+      [
+        "Mos Def",
+        3
+      ]
+    ]
+  },
+  {
+    "_id": "5adf67e95542993344016c72",
+    "answer": "2004 Paris Motor Show",
+    "supporting_facts": [
+      [
+        "Ferrari 360",
+        1
+      ],
+      [
+        "Ferrari F430",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5a84c66a5542994c784dda45",
+    "answer": "All That",
+    "supporting_facts": [
+      [
+        "Chris Spencer (actor)",
+        3
+      ],
+      [
+        "Nick Cannon",
+        0
+      ],
+      [
+        "Nick Cannon",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5ae46c9d5542996836b02c9d",
+    "answer": "Nobel Prize",
+    "supporting_facts": [
+      [
+        "The Princeton Three",
+        0
+      ],
+      [
+        "The Princeton Three",
+        1
+      ],
+      [
+        "Eugene Wigner",
+        0
+      ],
+      [
+        "Eugene Wigner",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5abc40835542993a06baf8ba",
+    "answer": "1999",
+    "supporting_facts": [
+      [
+        "Milivoje Kostic",
+        0
+      ],
+      [
+        "Entropy (journal)",
+        0
+      ],
+      [
+        "Entropy (journal)",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5a7a34bf5542994f819ef151",
+    "answer": "Division I",
+    "supporting_facts": [
+      [
+        "Michael Beasley",
+        1
+      ],
+      [
+        "Kansas State Wildcats men's basketball",
+        0
+      ],
+      [
+        "Kansas State Wildcats men's basketball",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5a8835245542994846c1ce27",
+    "answer": "no",
+    "supporting_facts": [
+      [
+        "Tropical Fish Hobbyist",
+        0
+      ],
+      [
+        "Curve (magazine)",
+        0
+      ],
+      [
+        "Curve (magazine)",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5ae163b3554299422ee99678",
+    "answer": "Bring Me Sunshine (1994) was originally a three-part retrospective in tribute to Eric Morecambe",
+    "supporting_facts": [
+      [
+        "Bring Me Sunshine (1994)",
+        0
+      ],
+      [
+        "Eric Morecambe",
+        2
+      ]
+    ]
+  },
+  {
+    "_id": "5a81f85d55429926c1cdadca",
+    "answer": "CBS News",
+    "supporting_facts": [
+      [
+        "Highest Duty: My Search for What Really Matters",
+        0
+      ],
+      [
+        "Chesley Sullenberger",
+        4
+      ]
+    ]
+  },
+  {
+    "_id": "5a8f68795542992414482ab5",
+    "answer": "Do Kyung-soo",
+    "supporting_facts": [
+      [
+        "The Underdog (film)",
+        0
+      ],
+      [
+        "The Underdog (film)",
+        2
+      ],
+      [
+        "D.O. (entertainer)",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5ab7484c5542992aa3b8c80d",
+    "answer": "no",
+    "supporting_facts": [
+      [
+        "James Schuyler",
+        0
+      ],
+      [
+        "A. E. Housman",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ade56ed5542997c77adee04",
+    "answer": "International Watch Co.",
+    "supporting_facts": [
+      [
+        "Gérald Genta",
+        0
+      ],
+      [
+        "International Watch Company",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a7d1bf65542995ed0d165f0",
+    "answer": "1988",
+    "supporting_facts": [
+      [
+        "2009 DFB-Pokal Final",
+        0
+      ],
+      [
+        "2009 DFB-Pokal Final",
+        1
+      ],
+      [
+        "Mesut Özil",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a7264ed5542990c210a411a",
+    "answer": "Blood and soil",
+    "supporting_facts": [
+      [
+        "Blood and Soil",
+        0
+      ],
+      [
+        "Blood and Soil",
+        2
+      ],
+      [
+        "Lebensraum",
+        2
+      ]
+    ]
+  },
+  {
+    "_id": "5ab474b35542990594ba9c25",
+    "answer": "Kew, Melbourne, Australia",
+    "supporting_facts": [
+      [
+        "Willsmere railway station",
+        0
+      ],
+      [
+        "Kew, Victoria",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ab95dd8554299743d22eb13",
+    "answer": "The Strongest Man in the World",
+    "supporting_facts": [
+      [
+        "The Strongest Man in the World",
+        0
+      ],
+      [
+        "Candleshoe",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ae136375542997b2ef7d12f",
+    "answer": "August 10, 1933",
+    "supporting_facts": [
+      [
+        "Joey Hawthorne",
+        0
+      ],
+      [
+        "Doyle Brunson",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a8a423255429930ff3c0d30",
+    "answer": "Afghanistan",
+    "supporting_facts": [
+      [
+        "Dost Mohammad Khan (Emir of Afghanistan)",
+        2
+      ],
+      [
+        "Zaman Shah Durrani",
+        2
+      ]
+    ]
+  },
+  {
+    "_id": "5a7e23655542997cc2c47528",
+    "answer": "566",
+    "supporting_facts": [
+      [
+        "WBYA",
+        0
+      ],
+      [
+        "Islesboro, Maine",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5a8675b1554299211dda2b44",
+    "answer": "no",
+    "supporting_facts": [
+      [
+        "Black (Bangladeshi band)",
+        0
+      ],
+      [
+        "New Found Glory",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5adea2435542992fa25da7e4",
+    "answer": "Dallas/Fort Worth International Airport",
+    "supporting_facts": [
+      [
+        "Rio Airways",
+        0
+      ],
+      [
+        "Rio Airways",
+        3
+      ],
+      [
+        "Dallas Love Field",
+        0
+      ],
+      [
+        "Dallas Love Field",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5adfeeed55429925eb1afb44",
+    "answer": "15 November 1967",
+    "supporting_facts": [
+      [
+        "Charlie Oatway",
+        0
+      ],
+      [
+        "Charlie Oatway",
+        3
+      ],
+      [
+        "Gus Poyet",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5abba91e554299642a094b10",
+    "answer": "French and English",
+    "supporting_facts": [
+      [
+        "Charbonneau, Oregon",
+        2
+      ],
+      [
+        "Jean Baptiste Charbonneau",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5a7281075542994cef4bc2e9",
+    "answer": "Moscow Kremlin",
+    "supporting_facts": [
+      [
+        "Kremlin Arsenal",
+        1
+      ],
+      [
+        "Moscow Kremlin",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a790e69554299148911f9d7",
+    "answer": "Joseph I",
+    "supporting_facts": [
+      [
+        "Juan Romero de Figueroa",
+        2
+      ],
+      [
+        "Charles VI, Holy Roman Emperor",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5ae00a27554299025d62a3bb",
+    "answer": "Chengdu Aircraft Corporation",
+    "supporting_facts": [
+      [
+        "Chengdu J-7",
+        2
+      ],
+      [
+        "CAC/PAC JF-17 Thunder",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a8468c95542990548d0b2b1",
+    "answer": "Fredric John Warburg",
+    "supporting_facts": [
+      [
+        "Fredric Warburg",
+        0
+      ],
+      [
+        "Fredric Warburg",
+        1
+      ],
+      [
+        "Nineteen Eighty-Four",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ab6c65e554299710c8d1f58",
+    "answer": "8,515",
+    "supporting_facts": [
+      [
+        "Catawissa (tugboat)",
+        0
+      ],
+      [
+        "Waterford, New York",
+        0
+      ],
+      [
+        "Waterford, New York",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5ae267a35542992decbdccee",
+    "answer": "Attorney General and as Lord Chancellor of England",
+    "supporting_facts": [
+      [
+        "Inductivism",
+        0
+      ],
+      [
+        "Francis Bacon",
+        0
+      ],
+      [
+        "Francis Bacon",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5a78eea555429970f5fffddf",
+    "answer": "Richard Boleslawski",
+    "supporting_facts": [
+      [
+        "Richard Boleslawski",
+        0
+      ],
+      [
+        "Herschell Gordon Lewis",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ae237ac554299492dc91be1",
+    "answer": "810",
+    "supporting_facts": [
+      [
+        "Stelljes House",
+        0
+      ],
+      [
+        "Goshen, New Hampshire",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5a72160e55429971e9dc9253",
+    "answer": "Benjamin Hale Cheever",
+    "supporting_facts": [
+      [
+        "Benjamin Cheever",
+        0
+      ],
+      [
+        "Benjamin Cheever",
+        1
+      ],
+      [
+        "John Cheever",
+        4
+      ]
+    ]
+  },
+  {
+    "_id": "5abf12005542997719eab661",
+    "answer": "Umberto II",
+    "supporting_facts": [
+      [
+        "Louis, Count of Armagnac",
+        2
+      ],
+      [
+        "Umberto II of Italy",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ac264195542992f1f2b38a5",
+    "answer": "\"Loch Lomond\"",
+    "supporting_facts": [
+      [
+        "John Kirby (musician)",
+        1
+      ],
+      [
+        "The Bonnie Banks o' Loch Lomond",
+        2
+      ]
+    ]
+  },
+  {
+    "_id": "5a7eb22655429930675135cb",
+    "answer": "Greg Anthony",
+    "supporting_facts": [
+      [
+        "1998–99 Portland Trail Blazers season",
+        1
+      ],
+      [
+        "Greg Anthony",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a8aed1555429970aeb70334",
+    "answer": "URO VAMTAC",
+    "supporting_facts": [
+      [
+        "UROVESA",
+        0
+      ],
+      [
+        "UROVESA",
+        1
+      ],
+      [
+        "Humvee",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ae274dd5542996483e649ad",
+    "answer": "Gurgaon",
+    "supporting_facts": [
+      [
+        "Jet Airways",
+        1
+      ],
+      [
+        "IndiGo",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5ae1bc7b554299234fd042df",
+    "answer": "Graham County, Kansas",
+    "supporting_facts": [
+      [
+        "Away West",
+        0
+      ],
+      [
+        "Nicodemus, Kansas",
+        0
+      ]
+    ]
+  },
+  {
+    "_id": "5a72908f5542994cef4bc33b",
+    "answer": "Brett Allen Scallions",
+    "supporting_facts": [
+      [
+        "Ciaran Gribbin",
+        0
+      ],
+      [
+        "Brett Scallions",
+        0
+      ],
+      [
+        "Brett Scallions",
+        1
+      ]
+    ]
+  },
+  {
+    "_id": "5ab7f27e5542991d322237d6",
+    "answer": "12+3/4 mi northeast of Liverpool",
+    "supporting_facts": [
+      [
+        "Aughton Park railway station",
+        0
+      ],
+      [
+        "Ormskirk railway station",
+        0
+      ]
+    ]
+  }
+]

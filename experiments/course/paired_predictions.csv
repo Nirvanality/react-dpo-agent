@@ -1,0 +1,97 @@
+﻿model,question_id,question,gold,prediction,em,baseline_em,primary_failure,calls,baseline_calls
+baseline,5ae4cb2f55429960a22e01e8,Which American popular music and country music singer recorded J. D. Souther song ,Linda Maria Ronstadt,Linda Ronstadt,0,0,wrong_answer,3,3
+baseline,5adf1c3f5542993a75d263ec,In which six Western European territories have Celtic languages or cultural traits survived?,"Brittany, Cornwall, Ireland, Isle of Man, Scotland and Wales.","Ireland, Scotland, Isle of Man, Wales, Cornwall, and Brittany.",0,0,wrong_answer,1,1
+baseline,5ab61140554299110f2199d7,Who is known for composing  American Beauty: Original Motion Picture Score and many other film scores?,Thomas Montgomery Newman,Thomas Newman,0,0,wrong_answer,2,2
+baseline,5a738fe855429908901be2fb,What film was written and directed by Joby Harold with music written by Samuel Sim?,Awake,Awake,1,1,,2,2
+baseline,5adcc3ed5542994d58a2f6c4,"What group did Carlene LeFevre and Rich LeFevre form in Brooklyn, New York City?","the ""First Family of Competitive Eating""","There is no direct evidence from the search results that Carlene LeFevre and Rich LeFevre formed a group in Brooklyn, New York City. They are known for being part of the ""First Family of Competitive Eating,"" but the specific group they formed is not mentioned as being located in Brooklyn.",0,0,wrong_answer,1,1
+baseline,5ae5ffbb5542996de7b71ad4,"Michaël Llodra of France, called ""the best volleyer on tour"", defeated Juan Martín del Potro a professional of what nationality?",Argentinian,Argentine,0,0,wrong_answer,1,1
+baseline,5ae357745542992f92d8229b,What company produced the 1978 movie based on a book written by a radio playwright and children's book author born in 1900?,Walt Disney Productions,,0,0,no_action,1,1
+baseline,5ae200655542994d89d5b2f4,How many students were enrolled in American professional bowler Chris Barnes' high school in the 2010-2011 school year?,"1,840 students","1,840",0,0,wrong_answer,2,2
+baseline,5adf430e5542993a75d2645e,"Which canal, Miami Canal or Dundee Canal, also supplies hydro-power and water for manufacturing?",Dundee Canal,,0,0,repeated_call,8,8
+baseline,5adc99cf554299438c868e0d,What is the middle name of the singer who recorded Would You Like to Take a Walk? with Louis Armstrong in 1951,Jane,Jane,1,1,,2,2
+baseline,5ab262a4554299340b5254ac,What was Richard Connell's best known work The Hounds of Zaroff also published as?,The Most Dangerous Game,The Hounds of Zaroff,0,0,wrong_answer,2,2
+baseline,5a770d785542993569682cad,The Stone Book series is set in what country? ,North West England,The Stone Book series is set in the United Kingdom.,0,0,wrong_answer,1,1
+baseline,5a7f275d55429934daa2fd01,Are both Jonathan Marray and Wayne Black British?,no,No,1,1,,2,2
+baseline,5ae54b6355429908b63265cc,Sporobolus and Zea are in the same what?,family,grass family,0,0,wrong_answer,3,3
+baseline,5ac4c16b5542997ea680cab4,Are Mick Jagger and Brett Scallions both musicians?,yes,"Yes, both Mick Jagger and Brett Scallions are musicians.",0,0,wrong_answer,2,2
+baseline,5ab3c18b55429969a97a81b0,"When did Senator Ted Kennedy helped dedicate a new room at the location to his maternal grandfather, John F. Fitzgerald.",St. Patrick's Day in 1988,1988,0,0,wrong_answer,2,2
+baseline,5a84b0705542991dd0999d86,Which 8-year old star of an epistolary novel turned musical by Alice Walker also voiced Frankie Greene in a Disney series?,Diamond White,Diamond White,1,1,,3,3
+baseline,5ae151985542990adbacf74d,"Which music group has the most members, DC Talk, or Manchester Orchestra?",Manchester Orchestra,,0,0,max_steps,8,8
+baseline,5abdba405542993f32c2a023,Orlando Brown is best known for his role as 3J Winslow in an American sitcom that was a spin-off of what?,Perfect Strangers,Perfect Strangers,1,1,,2,2
+baseline,5a80721b554299485f5985ef,"The Livesey Hal War Memorial commemorates the fallen of which war, that had over 60 million casualties?",World War II,World War II,1,1,,2,2
+baseline,5ab41677554299753aec5a38,"Where was the air-cooled version of a weapon system used on the HMAS ""Narani"" found?",World War I fighter aircraft.,20mm Oerlikon cannon,0,0,wrong_answer,2,2
+baseline,5adcf37e5542994ed6169c37,"BMW X5 is a mid-size version that was produced alongside which newer model, produced in 2009?",BMW X6,BMW X6,1,1,,2,2
+baseline,5ae33fa95542990afbd1e0f2,Did Minersville School District v. Gobitis and Gravel v. United States occur in the same decade?,no,,0,0,repeated_call,4,4
+baseline,5aba510f5542994dbf0198d6,Yakuza Kiwami is a remake of the first video game in what video game series that is an open world action-adventure beat 'em up video game franchise?,Yakuza,Yakuza,1,1,,1,1
+beta_0.01,5ae4cb2f55429960a22e01e8,Which American popular music and country music singer recorded J. D. Souther song ,Linda Maria Ronstadt,,0,0,no_action,1,3
+beta_0.01,5adf1c3f5542993a75d263ec,In which six Western European territories have Celtic languages or cultural traits survived?,"Brittany, Cornwall, Ireland, Isle of Man, Scotland and Wales.","Wales, Scotland, Ireland, Brittany, the Basque Country, and Galicia",0,0,wrong_answer,2,1
+beta_0.01,5ab61140554299110f2199d7,Who is known for composing  American Beauty: Original Motion Picture Score and many other film scores?,Thomas Montgomery Newman,Thomas Newman,0,0,wrong_answer,2,2
+beta_0.01,5a738fe855429908901be2fb,What film was written and directed by Joby Harold with music written by Samuel Sim?,Awake,Awake,1,1,,4,2
+beta_0.01,5adcc3ed5542994d58a2f6c4,"What group did Carlene LeFevre and Rich LeFevre form in Brooklyn, New York City?","the ""First Family of Competitive Eating""","Based on the available information, it is not explicitly stated what group Carlene LeFevre and Rich LeFevre formed in Brooklyn, New York City. They are known as part of the ""First Family of Competitive Eating,"" but no specific group name is mentioned in the search results.",0,0,wrong_answer,1,1
+beta_0.01,5ae5ffbb5542996de7b71ad4,"Michaël Llodra of France, called ""the best volleyer on tour"", defeated Juan Martín del Potro a professional of what nationality?",Argentinian,Argentine,0,0,wrong_answer,1,1
+beta_0.01,5ae357745542992f92d8229b,What company produced the 1978 movie based on a book written by a radio playwright and children's book author born in 1900?,Walt Disney Productions,,0,0,no_action,1,1
+beta_0.01,5ae200655542994d89d5b2f4,How many students were enrolled in American professional bowler Chris Barnes' high school in the 2010-2011 school year?,"1,840 students","1,840",0,0,wrong_answer,2,2
+beta_0.01,5adf430e5542993a75d2645e,"Which canal, Miami Canal or Dundee Canal, also supplies hydro-power and water for manufacturing?",Dundee Canal,Dundee Canal,1,0,,6,8
+beta_0.01,5adc99cf554299438c868e0d,What is the middle name of the singer who recorded Would You Like to Take a Walk? with Louis Armstrong in 1951,Jane,Jane,1,1,,2,2
+beta_0.01,5ab262a4554299340b5254ac,What was Richard Connell's best known work The Hounds of Zaroff also published as?,The Most Dangerous Game,The Hounds of Zaroff,0,0,wrong_answer,2,2
+beta_0.01,5a770d785542993569682cad,The Stone Book series is set in what country? ,North West England,"England, United Kingdom",0,0,wrong_answer,1,1
+beta_0.01,5a7f275d55429934daa2fd01,Are both Jonathan Marray and Wayne Black British?,no,No,1,1,,2,2
+beta_0.01,5ae54b6355429908b63265cc,Sporobolus and Zea are in the same what?,family,family,1,0,,3,3
+beta_0.01,5ac4c16b5542997ea680cab4,Are Mick Jagger and Brett Scallions both musicians?,yes,"Yes, both Mick Jagger and Brett Scallions are musicians.",0,0,wrong_answer,2,2
+beta_0.01,5ab3c18b55429969a97a81b0,"When did Senator Ted Kennedy helped dedicate a new room at the location to his maternal grandfather, John F. Fitzgerald.",St. Patrick's Day in 1988,1988,0,0,wrong_answer,2,2
+beta_0.01,5a84b0705542991dd0999d86,Which 8-year old star of an epistolary novel turned musical by Alice Walker also voiced Frankie Greene in a Disney series?,Diamond White,Diamond White,1,1,,3,3
+beta_0.01,5ae151985542990adbacf74d,"Which music group has the most members, DC Talk, or Manchester Orchestra?",Manchester Orchestra,Manchester Orchestra,1,0,,3,8
+beta_0.01,5abdba405542993f32c2a023,Orlando Brown is best known for his role as 3J Winslow in an American sitcom that was a spin-off of what?,Perfect Strangers,Perfect Strangers,1,1,,2,2
+beta_0.01,5a80721b554299485f5985ef,"The Livesey Hal War Memorial commemorates the fallen of which war, that had over 60 million casualties?",World War II,World War II,1,1,,2,2
+beta_0.01,5ab41677554299753aec5a38,"Where was the air-cooled version of a weapon system used on the HMAS ""Narani"" found?",World War I fighter aircraft.,"The air-cooled version of the Vickers machine gun was likely used on the HMAS ""Narani"".",0,0,wrong_answer,3,2
+beta_0.01,5adcf37e5542994ed6169c37,"BMW X5 is a mid-size version that was produced alongside which newer model, produced in 2009?",BMW X6,BMW X6,1,1,,2,2
+beta_0.01,5ae33fa95542990afbd1e0f2,Did Minersville School District v. Gobitis and Gravel v. United States occur in the same decade?,no,,0,0,repeated_call,4,4
+beta_0.01,5aba510f5542994dbf0198d6,Yakuza Kiwami is a remake of the first video game in what video game series that is an open world action-adventure beat 'em up video game franchise?,Yakuza,Yakuza,1,1,,1,1
+beta_0.1,5ae4cb2f55429960a22e01e8,Which American popular music and country music singer recorded J. D. Souther song ,Linda Maria Ronstadt,,0,0,no_action,1,3
+beta_0.1,5adf1c3f5542993a75d263ec,In which six Western European territories have Celtic languages or cultural traits survived?,"Brittany, Cornwall, Ireland, Isle of Man, Scotland and Wales.","Wales, Scotland, Ireland, Brittany, the Basque Country, and Galicia",0,0,wrong_answer,2,1
+beta_0.1,5ab61140554299110f2199d7,Who is known for composing  American Beauty: Original Motion Picture Score and many other film scores?,Thomas Montgomery Newman,Thomas Newman,0,0,wrong_answer,2,2
+beta_0.1,5a738fe855429908901be2fb,What film was written and directed by Joby Harold with music written by Samuel Sim?,Awake,Awake,1,1,,4,2
+beta_0.1,5adcc3ed5542994d58a2f6c4,"What group did Carlene LeFevre and Rich LeFevre form in Brooklyn, New York City?","the ""First Family of Competitive Eating""","Based on the available information, it is not explicitly stated what group Carlene LeFevre and Rich LeFevre formed in Brooklyn, New York City. They are known as part of the ""First Family of Competitive Eating,"" but no specific group name is mentioned in the search results.",0,0,wrong_answer,1,1
+beta_0.1,5ae5ffbb5542996de7b71ad4,"Michaël Llodra of France, called ""the best volleyer on tour"", defeated Juan Martín del Potro a professional of what nationality?",Argentinian,Argentine,0,0,wrong_answer,1,1
+beta_0.1,5ae357745542992f92d8229b,What company produced the 1978 movie based on a book written by a radio playwright and children's book author born in 1900?,Walt Disney Productions,,0,0,no_action,1,1
+beta_0.1,5ae200655542994d89d5b2f4,How many students were enrolled in American professional bowler Chris Barnes' high school in the 2010-2011 school year?,"1,840 students","1,840",0,0,wrong_answer,2,2
+beta_0.1,5adf430e5542993a75d2645e,"Which canal, Miami Canal or Dundee Canal, also supplies hydro-power and water for manufacturing?",Dundee Canal,Dundee Canal,1,0,,6,8
+beta_0.1,5adc99cf554299438c868e0d,What is the middle name of the singer who recorded Would You Like to Take a Walk? with Louis Armstrong in 1951,Jane,Jane,1,1,,2,2
+beta_0.1,5ab262a4554299340b5254ac,What was Richard Connell's best known work The Hounds of Zaroff also published as?,The Most Dangerous Game,The Hounds of Zaroff,0,0,wrong_answer,2,2
+beta_0.1,5a770d785542993569682cad,The Stone Book series is set in what country? ,North West England,"England, United Kingdom",0,0,wrong_answer,1,1
+beta_0.1,5a7f275d55429934daa2fd01,Are both Jonathan Marray and Wayne Black British?,no,No,1,1,,2,2
+beta_0.1,5ae54b6355429908b63265cc,Sporobolus and Zea are in the same what?,family,family,1,0,,3,3
+beta_0.1,5ac4c16b5542997ea680cab4,Are Mick Jagger and Brett Scallions both musicians?,yes,"Yes, both Mick Jagger and Brett Scallions are musicians.",0,0,wrong_answer,2,2
+beta_0.1,5ab3c18b55429969a97a81b0,"When did Senator Ted Kennedy helped dedicate a new room at the location to his maternal grandfather, John F. Fitzgerald.",St. Patrick's Day in 1988,1988,0,0,wrong_answer,2,2
+beta_0.1,5a84b0705542991dd0999d86,Which 8-year old star of an epistolary novel turned musical by Alice Walker also voiced Frankie Greene in a Disney series?,Diamond White,Diamond White,1,1,,3,3
+beta_0.1,5ae151985542990adbacf74d,"Which music group has the most members, DC Talk, or Manchester Orchestra?",Manchester Orchestra,Manchester Orchestra,1,0,,3,8
+beta_0.1,5abdba405542993f32c2a023,Orlando Brown is best known for his role as 3J Winslow in an American sitcom that was a spin-off of what?,Perfect Strangers,Perfect Strangers,1,1,,2,2
+beta_0.1,5a80721b554299485f5985ef,"The Livesey Hal War Memorial commemorates the fallen of which war, that had over 60 million casualties?",World War II,World War II,1,1,,2,2
+beta_0.1,5ab41677554299753aec5a38,"Where was the air-cooled version of a weapon system used on the HMAS ""Narani"" found?",World War I fighter aircraft.,"The air-cooled version of the Vickers machine gun was used on HMAS ""Narani"".",0,0,wrong_answer,4,2
+beta_0.1,5adcf37e5542994ed6169c37,"BMW X5 is a mid-size version that was produced alongside which newer model, produced in 2009?",BMW X6,BMW X6,1,1,,2,2
+beta_0.1,5ae33fa95542990afbd1e0f2,Did Minersville School District v. Gobitis and Gravel v. United States occur in the same decade?,no,,0,0,repeated_call,4,4
+beta_0.1,5aba510f5542994dbf0198d6,Yakuza Kiwami is a remake of the first video game in what video game series that is an open world action-adventure beat 'em up video game franchise?,Yakuza,Yakuza,1,1,,1,1
+beta_0.5,5ae4cb2f55429960a22e01e8,Which American popular music and country music singer recorded J. D. Souther song ,Linda Maria Ronstadt,,0,0,no_action,1,3
+beta_0.5,5adf1c3f5542993a75d263ec,In which six Western European territories have Celtic languages or cultural traits survived?,"Brittany, Cornwall, Ireland, Isle of Man, Scotland and Wales.","Wales, Scotland, Ireland, Brittany, the Basque Country, and Galicia",0,0,wrong_answer,2,1
+beta_0.5,5ab61140554299110f2199d7,Who is known for composing  American Beauty: Original Motion Picture Score and many other film scores?,Thomas Montgomery Newman,Thomas Newman,0,0,wrong_answer,2,2
+beta_0.5,5a738fe855429908901be2fb,What film was written and directed by Joby Harold with music written by Samuel Sim?,Awake,Awake,1,1,,4,2
+beta_0.5,5adcc3ed5542994d58a2f6c4,"What group did Carlene LeFevre and Rich LeFevre form in Brooklyn, New York City?","the ""First Family of Competitive Eating""","Based on the available information, it is not explicitly stated what group Carlene LeFevre and Rich LeFevre formed in Brooklyn, New York City. They are known as part of the ""First Family of Competitive Eating,"" but no specific group name is mentioned in the search results.",0,0,wrong_answer,1,1
+beta_0.5,5ae5ffbb5542996de7b71ad4,"Michaël Llodra of France, called ""the best volleyer on tour"", defeated Juan Martín del Potro a professional of what nationality?",Argentinian,Argentine,0,0,wrong_answer,1,1
+beta_0.5,5ae357745542992f92d8229b,What company produced the 1978 movie based on a book written by a radio playwright and children's book author born in 1900?,Walt Disney Productions,,0,0,no_action,1,1
+beta_0.5,5ae200655542994d89d5b2f4,How many students were enrolled in American professional bowler Chris Barnes' high school in the 2010-2011 school year?,"1,840 students","1,840",0,0,wrong_answer,2,2
+beta_0.5,5adf430e5542993a75d2645e,"Which canal, Miami Canal or Dundee Canal, also supplies hydro-power and water for manufacturing?",Dundee Canal,Dundee Canal,1,0,,6,8
+beta_0.5,5adc99cf554299438c868e0d,What is the middle name of the singer who recorded Would You Like to Take a Walk? with Louis Armstrong in 1951,Jane,Jane,1,1,,2,2
+beta_0.5,5ab262a4554299340b5254ac,What was Richard Connell's best known work The Hounds of Zaroff also published as?,The Most Dangerous Game,The Hounds of Zaroff,0,0,wrong_answer,2,2
+beta_0.5,5a770d785542993569682cad,The Stone Book series is set in what country? ,North West England,"England, United Kingdom",0,0,wrong_answer,1,1
+beta_0.5,5a7f275d55429934daa2fd01,Are both Jonathan Marray and Wayne Black British?,no,No,1,1,,2,2
+beta_0.5,5ae54b6355429908b63265cc,Sporobolus and Zea are in the same what?,family,family,1,0,,3,3
+beta_0.5,5ac4c16b5542997ea680cab4,Are Mick Jagger and Brett Scallions both musicians?,yes,"Yes, both Mick Jagger and Brett Scallions are musicians.",0,0,wrong_answer,2,2
+beta_0.5,5ab3c18b55429969a97a81b0,"When did Senator Ted Kennedy helped dedicate a new room at the location to his maternal grandfather, John F. Fitzgerald.",St. Patrick's Day in 1988,1988,0,0,wrong_answer,2,2
+beta_0.5,5a84b0705542991dd0999d86,Which 8-year old star of an epistolary novel turned musical by Alice Walker also voiced Frankie Greene in a Disney series?,Diamond White,Diamond White,1,1,,3,3
+beta_0.5,5ae151985542990adbacf74d,"Which music group has the most members, DC Talk, or Manchester Orchestra?",Manchester Orchestra,Manchester Orchestra,1,0,,3,8
+beta_0.5,5abdba405542993f32c2a023,Orlando Brown is best known for his role as 3J Winslow in an American sitcom that was a spin-off of what?,Perfect Strangers,Perfect Strangers,1,1,,2,2
+beta_0.5,5a80721b554299485f5985ef,"The Livesey Hal War Memorial commemorates the fallen of which war, that had over 60 million casualties?",World War II,World War II,1,1,,2,2
+beta_0.5,5ab41677554299753aec5a38,"Where was the air-cooled version of a weapon system used on the HMAS ""Narani"" found?",World War I fighter aircraft.,"The air-cooled version of the Vickers machine gun was used on HMAS ""Narani"".",0,0,wrong_answer,4,2
+beta_0.5,5adcf37e5542994ed6169c37,"BMW X5 is a mid-size version that was produced alongside which newer model, produced in 2009?",BMW X6,BMW X6,1,1,,2,2
+beta_0.5,5ae33fa95542990afbd1e0f2,Did Minersville School District v. Gobitis and Gravel v. United States occur in the same decade?,no,,0,0,repeated_call,4,4
+beta_0.5,5aba510f5542994dbf0198d6,Yakuza Kiwami is a remake of the first video game in what video game series that is an open world action-adventure beat 'em up video game franchise?,Yakuza,Yakuza,1,1,,1,1

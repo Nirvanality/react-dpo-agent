@@ -1,0 +1,37 @@
+{
+  "train_steps": 290,
+  "train_positive": 155,
+  "test_questions": 96,
+  "metrics": {
+    "all": {
+      "n": 308,
+      "positive": 192,
+      "auc": 0.897741558908046,
+      "brier": 0.13288053725647733
+    },
+    "calculator": {
+      "n": 11,
+      "positive": 5,
+      "auc": 1.0,
+      "brier": 0.4208243390037769
+    },
+    "final": {
+      "n": 90,
+      "positive": 40,
+      "auc": 0.64325,
+      "brier": 0.25456210614053454
+    },
+    "invalid": {
+      "n": 3,
+      "positive": 0,
+      "auc": null,
+      "brier": 1.0274740037606261e-10
+    },
+    "search": {
+      "n": 204,
+      "positive": 147,
+      "auc": 0.9499940327007996,
+      "brier": 0.06562523624018197
+    }
+  }
+}

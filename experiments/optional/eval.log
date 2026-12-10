@@ -1,0 +1,48 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:03<00:10,  3.60s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:06<00:06,  3.39s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:10<00:03,  3.36s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:13<00:00,  3.26s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:13<00:00,  3.32s/it]
+/home/salty-sugar/codex-projects/react-dpo-agent/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/home/salty-sugar/codex-projects/react-dpo-agent/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.9` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/home/salty-sugar/codex-projects/react-dpo-agent/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:612: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+dpo 6 / 120
+dpo 12 / 120
+dpo 18 / 120
+dpo 24 / 120
+dpo 30 / 120
+dpo 36 / 120
+dpo 42 / 120
+dpo 48 / 120
+dpo 54 / 120
+dpo 60 / 120
+dpo 66 / 120
+dpo 72 / 120
+dpo 78 / 120
+dpo 84 / 120
+dpo 90 / 120
+dpo 96 / 120
+dpo 102 / 120
+dpo 108 / 120
+dpo 114 / 120
+dpo 120 / 120
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:03<00:10,  3.36s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:06<00:06,  3.36s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:10<00:03,  3.35s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:13<00:00,  3.28s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:13<00:00,  3.31s/it]
+grpo 6 / 120
+grpo 12 / 120
+grpo 18 / 120
+grpo 24 / 120
+grpo 30 / 120
+grpo 36 / 120
+grpo 42 / 120
+grpo 48 / 120
+grpo 54 / 120
+grpo 60 / 120
+grpo 66 / 120
+grpo 72 / 120
+grpo 78 / 120
+grpo 84 / 120
+grpo 90 / 120
+grpo 96 / 120
+grpo 102 / 120
+grpo 108 / 120
+grpo 114 / 120
+grpo 120 / 120

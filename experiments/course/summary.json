@@ -1,0 +1,92 @@
+{
+  "preferences": {
+    "training_questions": 32,
+    "collected_trajectories": 86,
+    "paired_questions": 17,
+    "decision_pairs": 17,
+    "rejected_types": {
+      "wrong_answer": 10,
+      "repeated_call": 5,
+      "max_steps": 1,
+      "param_error": 1
+    },
+    "decision_changes": {
+      "same_execution": 5,
+      "different_argument_or_answer": 12
+    }
+  },
+  "models": [
+    {
+      "model": "baseline",
+      "n": 24,
+      "correct": 8,
+      "success_rate": 0.3333333333333333,
+      "em_wilson_low": 0.17972190327298068,
+      "em_wilson_high": 0.5329368316186772,
+      "mean_answer_f1": 0.5311858076563959,
+      "hallucination_rate": 0.0,
+      "loop_rate": 0.08333333333333333,
+      "param_error_rate": 0.0,
+      "avg_tool_calls": 2.4583333333333335,
+      "search_calls": 59,
+      "calculator_calls": 0,
+      "gained": 0,
+      "lost": 0,
+      "paired_exact_p": 1.0
+    },
+    {
+      "model": "beta_0.01",
+      "n": 24,
+      "correct": 11,
+      "success_rate": 0.4583333333333333,
+      "em_wilson_low": 0.278913337312114,
+      "em_wilson_high": 0.6492513464108005,
+      "mean_answer_f1": 0.5923173436041084,
+      "hallucination_rate": 0.0,
+      "loop_rate": 0.041666666666666664,
+      "param_error_rate": 0.0,
+      "avg_tool_calls": 2.25,
+      "search_calls": 53,
+      "calculator_calls": 1,
+      "gained": 3,
+      "lost": 0,
+      "paired_exact_p": 0.25
+    },
+    {
+      "model": "beta_0.1",
+      "n": 24,
+      "correct": 11,
+      "success_rate": 0.4583333333333333,
+      "em_wilson_low": 0.278913337312114,
+      "em_wilson_high": 0.6492513464108005,
+      "mean_answer_f1": 0.5923173436041084,
+      "hallucination_rate": 0.0,
+      "loop_rate": 0.041666666666666664,
+      "param_error_rate": 0.0,
+      "avg_tool_calls": 2.2916666666666665,
+      "search_calls": 54,
+      "calculator_calls": 1,
+      "gained": 3,
+      "lost": 0,
+      "paired_exact_p": 0.25
+    },
+    {
+      "model": "beta_0.5",
+      "n": 24,
+      "correct": 11,
+      "success_rate": 0.4583333333333333,
+      "em_wilson_low": 0.278913337312114,
+      "em_wilson_high": 0.6492513464108005,
+      "mean_answer_f1": 0.5923173436041084,
+      "hallucination_rate": 0.0,
+      "loop_rate": 0.041666666666666664,
+      "param_error_rate": 0.0,
+      "avg_tool_calls": 2.2916666666666665,
+      "search_calls": 54,
+      "calculator_calls": 1,
+      "gained": 3,
+      "lost": 0,
+      "paired_exact_p": 0.25
+    }
+  ]
+}
