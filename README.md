@@ -15,7 +15,7 @@
 | 过程评分和 GRPO 有何作用？ | 在选段任务的另一组 120 题上，DPO 加 PRM 后取齐支撑文档从 80 题增至 97 题，答对从 65 增至 66；单用 GRPO 答对 63 题。 | [逐步评分与案例](deliverables/选做实验.md) |
 | 能否迁移到其他工具？ | 审计 MSAgent-Bench dev 的 360 段对话，并从其中 24 段构造 72 项工具选择、参数修复与校验任务。 | [工具签名诊断](deliverables/四项改进实验.md) |
 
-逐题结果、调用轨迹和训练配置在 `experiments/`。13 套最终 LoRA 权重保存在实验服务器，可按相应实验文档重训；索引列出相对路径、字节数和 SHA-256，供核验已有权重。[权重索引](experiments/adapter_weights.json)
+逐题结果、调用轨迹和训练配置在 `experiments/`。13 套最终 LoRA 权重按实验分组下载，解压到项目根目录即可恢复各组的相对路径。索引列出每套权重的字节数与 SHA-256。[下载 LoRA 权重](https://github.com/Nirvanality/react-dpo-agent/releases/tag/course-experiments-v1) · [权重索引](experiments/adapter_weights.json)
 
 [基线与动作实验](deliverables/基线与动作实验.md)整理了五档 β、对齐前后的同流程比较，以及两批新增留出题上的动作 DPO、SFT、固定检索和全文阅读实验。实验代码和逐题结果均已收录。
 
