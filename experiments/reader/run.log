@@ -1,0 +1,20 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.37s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.16s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.08s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.04s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.09s/it]
+/home/salty-sugar/codex-projects/react-dpo-agent/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:590: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.0` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/home/salty-sugar/codex-projects/react-dpo-agent/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:595: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.9` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/home/salty-sugar/codex-projects/react-dpo-agent/env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:612: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+diagnostic [{'split': 'diagnostic', 'method': 'react', 'n': 24, 'correct': 11, 'em': 0.4583333333333333, 'f1': 0.5923173436041084, 'gained': 0, 'lost': 0, 'paired_exact_p': 1.0, 'tool_calls': 55, 'extra_generations': 0}, {'split': 'diagnostic', 'method': 'snippets', 'n': 24, 'correct': 10, 'em': 0.4166666666666667, 'f1': 0.493452380952381, 'gained': 4, 'lost': 5, 'paired_exact_p': 1.0, 'tool_calls': 55, 'extra_generations': 24}, {'split': 'diagnostic', 'method': 'expanded', 'n': 24, 'correct': 11, 'em': 0.4583333333333333, 'f1': 0.518452380952381, 'gained': 4, 'lost': 4, 'paired_exact_p': 1.0, 'tool_calls': 55, 'extra_generations': 24}]
+fresh_react 6/64
+fresh_react 12/64
+fresh_react 18/64
+fresh_react 24/64
+fresh_react 30/64
+fresh_react 36/64
+fresh_react 42/64
+fresh_react 48/64
+fresh_react 54/64
+fresh_react 60/64
+fresh_react 64/64
+fresh [{'split': 'fresh', 'method': 'react', 'n': 64, 'correct': 33, 'em': 0.515625, 'f1': 0.6327194512862617, 'gained': 0, 'lost': 0, 'paired_exact_p': 1.0, 'tool_calls': 137, 'extra_generations': 0}, {'split': 'fresh', 'method': 'snippets', 'n': 64, 'correct': 34, 'em': 0.53125, 'f1': 0.6160781926406926, 'gained': 10, 'lost': 9, 'paired_exact_p': 1.0, 'tool_calls': 137, 'extra_generations': 64}, {'split': 'fresh', 'method': 'expanded', 'n': 64, 'correct': 32, 'em': 0.5, 'f1': 0.6122320387945388, 'gained': 8, 'lost': 9, 'paired_exact_p': 1.0, 'tool_calls': 137, 'extra_generations': 64}]

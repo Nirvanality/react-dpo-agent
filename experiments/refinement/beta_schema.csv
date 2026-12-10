@@ -1,0 +1,7 @@
+﻿model,n,correct,choose,repair,validate,leading_validate_correct,leading_total_correct,false_accept,false_reject,no_leading_verdict,malformed,unknown,bad_args
+base,72,47,23,24,0,14,61,10,0,0,0,0,0
+0.01,72,47,23,24,0,14,61,10,0,0,0,0,0
+0.1,72,47,23,24,0,14,61,10,0,0,0,0,0
+0.3,72,47,23,24,0,14,61,10,0,0,0,0,0
+0.5,72,47,23,24,0,14,61,10,0,0,0,0,0
+1.0,72,47,23,24,0,14,61,10,0,0,0,0,0

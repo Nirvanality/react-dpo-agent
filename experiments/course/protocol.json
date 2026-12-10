@@ -1,0 +1,175 @@
+{
+  "train": [
+    "5a7a567255429941d65f25bd",
+    "5abca1a55542993a06baf937",
+    "5a73977d554299623ed4ac08",
+    "5ab514c05542991779162d72",
+    "5add2b435542990d50227e11",
+    "5ae531ee5542990ba0bbb1ff",
+    "5a8aa5835542996c9b8d5f4e",
+    "5ab82d095542990e739ec853",
+    "5ae4c01e55429913cc2044f3",
+    "5a89fea655429970aeb701eb",
+    "5a80cf4c55429938b61421f6",
+    "5a89b1de5542992e4fca8378",
+    "5a8778d25542994846c1cd89",
+    "5a77897f55429949eeb29edc",
+    "5ae0132d55429925eb1afc00",
+    "5a7129685542994082a3e5fa",
+    "5ae762835542997b22f6a711",
+    "5ae2f5b955429928c423957e",
+    "5a81018755429938b6142287",
+    "5ae7b271554299540e5a564d",
+    "5a89a74e554299669944a562",
+    "5adcceda5542990d50227d31",
+    "5a7518cb55429916b0164259",
+    "5ab9180b5542991b5579f0f3",
+    "5abb326055429966062416e7",
+    "5a8ef1e35542995a26add57a",
+    "5adf03b35542993a75d263d3",
+    "5a88d745554299206df2b378",
+    "5ab3bacc55429969a97a8197",
+    "5a7f244255429934daa2fcec",
+    "5ac39f7b554299218029dbe7",
+    "5a810d7655429903bc27b915"
+  ],
+  "test": [
+    "5ae4cb2f55429960a22e01e8",
+    "5adf1c3f5542993a75d263ec",
+    "5ab61140554299110f2199d7",
+    "5a738fe855429908901be2fb",
+    "5adcc3ed5542994d58a2f6c4",
+    "5ae5ffbb5542996de7b71ad4",
+    "5ae357745542992f92d8229b",
+    "5ae200655542994d89d5b2f4",
+    "5adf430e5542993a75d2645e",
+    "5adc99cf554299438c868e0d",
+    "5ab262a4554299340b5254ac",
+    "5a770d785542993569682cad",
+    "5a7f275d55429934daa2fd01",
+    "5ae54b6355429908b63265cc",
+    "5ac4c16b5542997ea680cab4",
+    "5ab3c18b55429969a97a81b0",
+    "5a84b0705542991dd0999d86",
+    "5ae151985542990adbacf74d",
+    "5abdba405542993f32c2a023",
+    "5a80721b554299485f5985ef",
+    "5ab41677554299753aec5a38",
+    "5adcf37e5542994ed6169c37",
+    "5ae33fa95542990afbd1e0f2",
+    "5aba510f5542994dbf0198d6"
+  ],
+  "excluded_pilot": [
+    "5a88d6df554299206df2b377",
+    "5ae6b6065542991bbc976168"
+  ],
+  "data_sha256": "474a528005fc1107d0aff49bfc282121fdccd609cdbcb328c71214b0b5e87366",
+  "config": {
+    "seed": 42,
+    "paths": {
+      "hotpotqa_file": "data/hotpot_dev_distractor_v1.json",
+      "msagent_file": "data/msagent_bench_train.jsonl",
+      "trajectories_dir": "outputs/trajectories",
+      "preferences_file": "/home/salty-sugar/codex-projects/react-dpo-agent/course_final/experiments/course/decisions.jsonl",
+      "sft_file": "outputs/preferences/sft_warmup.jsonl",
+      "results_dir": "outputs/results",
+      "models_dir": "/mnt/models/qwen/Qwen2.5-7B-Instruct"
+    },
+    "model": {
+      "name": "/home/salty-sugar/codex-projects/react-dpo-agent/model"
+    },
+    "inference": {
+      "backend": "transformers",
+      "vllm_base_url": "http://127.0.0.1:8000/v1",
+      "vllm_api_key": "token-abc123",
+      "model_name": "Qwen2.5-7B-Instruct",
+      "max_new_tokens": 256,
+      "temperature": 0.0,
+      "top_p": 0.9
+    },
+    "agent": {
+      "max_steps": 8,
+      "max_repeat": 3,
+      "top_k_retrieval": 3,
+      "max_retrieval_chars": 1500,
+      "few_shot": true,
+      "strict_tool_turn": true
+    },
+    "failure": {
+      "em_success": true,
+      "f1_threshold": 0.6
+    },
+    "preferences": {
+      "max_pairs": 5000,
+      "prefer_same_question": true,
+      "same_question_only": true,
+      "supplement_msagent": false,
+      "supplement_ratio": 0.2
+    },
+    "dpo": {
+      "beta": 0.1,
+      "learning_rate": 5e-06,
+      "num_train_epochs": 1,
+      "per_device_train_batch_size": 1,
+      "gradient_accumulation_steps": 1,
+      "max_length": 1024,
+      "max_prompt_length": 512,
+      "lora_r": 64,
+      "lora_alpha": 128,
+      "lora_dropout": 0.05,
+      "use_qlora": true,
+      "bf16": true,
+      "gradient_checkpointing": true,
+      "logging_steps": 1,
+      "save_steps": 200,
+      "output_dir": "outputs/dpo_models/beta_0.1"
+    },
+    "evaluate": {
+      "num_questions": 200,
+      "shuffle": true
+    },
+    "ablation": {
+      "betas": [
+        0.01,
+        0.1,
+        0.3,
+        0.5,
+        1.0
+      ],
+      "num_questions": 100,
+      "output_dir": "outputs/dpo_models"
+    }
+  },
+  "batch": 6,
+  "betas": [
+    0.01,
+    0.1,
+    0.5
+  ],
+  "pilot_sha256": null,
+  "capture_sha256": "10b6bd2125ef2029826c12599ce861b97a9b02ae74199c8aa5b927b977c591b2",
+  "eval_turns": "runtime_observations_only",
+  "collection_turns": "upstream_raw",
+  "code": {
+    "__init__.py": "4ce22718129279b8e9ca550e34b9b3418f3b35b85e7584566bf37ca74549de6b",
+    "ablation.py": "46dff1c6320c454e7fd727160a547268f82e7a551893605f2aa05f1bb51c75f7",
+    "agent.py": "f9fdb859bac87875e788bd6d6b43e9c0191d11f6350aa3ed2f517dd6c15e64de",
+    "backend.py": "26bb981c52d96ffbbb5256db7ddfea8a7bf3454fcc5edab41bc17ede8f53e3ea",
+    "build_preferences.py": "d282a7e35eeee0f170084e374e56213de60bdddefa7f9d4a3365830669c34a83",
+    "collect_pref_pairs.py": "b340b077437ddfb431b753659c6def2541beb73e4b9ba2935f78751ec6a4b023",
+    "collect_pref_rejected.py": "f8c0cd58ceb9772f206f0efb85ace4ac760f7f91a06d5145482e0adcf83a37e1",
+    "collect_trajectories.py": "e4d637424f5f29c13172428335f9deb43f0c8c98157d8118ef6a868f26994ce0",
+    "course_study.py": "a607c84f3dafaf1b7c1290c61dfa378dc59193e529fdb3c8e1010a752f341e07",
+    "data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/load_hotpotqa.py": "bc36ea17b451e4693d76fc59b51fe67cf1b81f1b8f1816de6a6c25da5f341dd6",
+    "data/load_msagent.py": "fe0b99b6f96ee27c7dbad2b677232ee0f83184b510b87e7f97233fa4c7509d80",
+    "evaluate.py": "46bac4ecd56d2c03634b1ee927ea8bc1a029ca461cc1dd855e0965befb56c1cd",
+    "failure_analysis.py": "b7d7bbf76aed1658f40c37e23b29ef9b507708c230d885a3277310c6c4c728c6",
+    "parser.py": "fba4ab21f7c3720a8acbcb4d8b515b77d5e5d8f58139ecd0f6f2644cb8316175",
+    "prompts.py": "fc79c1315256e6a55355fa5c01ee46775e81091a6908d14e4a3a5aee295d755a",
+    "retriever.py": "2473c0abfa70b458d2c6846636dcd43a27f115285515f707ceffa3128170dec8",
+    "tools.py": "1c9898a15e6e8afabc11e21ea05ec84f551dddbb9be306fdd3aad6b0646ae715",
+    "train_dpo.py": "1478a668999327ab0d60a9b0aceb98fc08c2ecc13f2b222d58c0b55092111375",
+    "utils.py": "cefa0f8ee7839ddaad364814c23933cd88cbb4f66131138228a79754d2c39479"
+  }
+}

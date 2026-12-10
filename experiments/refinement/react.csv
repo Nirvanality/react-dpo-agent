@@ -1,0 +1,4 @@
+﻿name,n,correct,f1,calls,loop,unknown,parameter,clean_success
+base,60,23,0.5546672077922078,2.283333333333333,0,0,0,23
+original,60,23,0.5711626771920888,2.25,0,0,0,23
+trained,60,27,0.6427820677820678,2.05,0,0,1,27

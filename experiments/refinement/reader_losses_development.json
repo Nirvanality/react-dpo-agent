@@ -1,0 +1,48 @@
+[
+  {
+    "id": "5ade03c65542990dbb2f7f2e",
+    "question": "What nationality is the man who developed the dictator game?",
+    "gold": "Israeli-American",
+    "original": "Israeli-American",
+    "sentence": "American",
+    "omitted_facts": []
+  },
+  {
+    "id": "5a800ca555429969796c1bac",
+    "question": "The \"New York Times\" bestselling book \"The 50th Law\" contains lessons and anecdotes from this historical figure who was a classical Greek (Athenian) philosopher who is known mainly through the writings of which philosopher?",
+    "gold": "Plato",
+    "original": "Plato",
+    "sentence": "no",
+    "omitted_facts": [
+      [
+        "Socrates",
+        1
+      ],
+      [
+        "The 50th Law",
+        0
+      ]
+    ]
+  },
+  {
+    "id": "5a8205b755429926c1cdadee",
+    "question": "The Wright Model B was an early pusher biplane designed by what inventors and aviation pioneers who are credited with building the world's first successful airplane?",
+    "gold": "Wright brothers",
+    "original": "Wright brothers",
+    "sentence": "yes",
+    "omitted_facts": []
+  },
+  {
+    "id": "5a8587dd5542997b5ce40000",
+    "question": "What program did this Basham brother who appeared with World Wrestling Entertainment between 2002 and 2007 participated in 2007?",
+    "gold": "Total Nonstop Action Wrestling",
+    "original": "Total Nonstop Action Wrestling",
+    "sentence": "Basham",
+    "omitted_facts": [
+      [
+        "The Basham Brothers",
+        0
+      ]
+    ]
+  }
+]

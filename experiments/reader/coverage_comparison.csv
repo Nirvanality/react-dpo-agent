@@ -1,0 +1,3 @@
+﻿split,n,correct,f1,gained,lost,paired_exact_p,extra_searches,extra_generations
+diagnostic,24,11,0.5889880952380953,3,3,1.0,24,24
+fresh,64,38,0.6939980158730159,7,2,0.1796875,64,64

@@ -1,0 +1,19 @@
+{
+  "pairs": 292,
+  "categories": {
+    "sampled_counterfactual": 67,
+    "grounded_stop_vs_repeat": 49,
+    "search_vs_unknown": 62,
+    "calculator_vs_search": 24,
+    "stop_after_calculation": 24,
+    "new_evidence_vs_repeat": 21,
+    "new_evidence_vs_early_stop": 21,
+    "valid_vs_invalid_calculator": 24
+  },
+  "questions": 86,
+  "tool_or_stop_differs": 230,
+  "other_executable_differences": 62,
+  "sampled_states": 72,
+  "completions": 144,
+  "new_sampled_pairs": 67
+}

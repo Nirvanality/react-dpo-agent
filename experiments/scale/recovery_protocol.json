@@ -1,0 +1,7 @@
+{
+  "trigger": "no nonblank final answer and executor returned evidence",
+  "input": "successful observed snippets/calculations only; no reopening",
+  "generation": "same policy backend, one answer call, greedy, at most 64 new tokens",
+  "tool_calls_added": 0,
+  "scope": "exploratory after observing prior60 strict 14B no_action count; raw metrics retained"
+}

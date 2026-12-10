@@ -1,0 +1,23 @@
+{
+  "groups": 192,
+  "samples": 1152,
+  "updates": 96,
+  "nonconstant_groups": 54,
+  "stage": {
+    "start": {
+      "groups": 64,
+      "informative": 12,
+      "mean_sample_reward": 0.7295572927687317
+    },
+    "bridge": {
+      "groups": 64,
+      "informative": 17,
+      "mean_sample_reward": 0.3863281283993274
+    },
+    "finish": {
+      "groups": 64,
+      "informative": 25,
+      "mean_sample_reward": 0.09843750266979139
+    }
+  }
+}

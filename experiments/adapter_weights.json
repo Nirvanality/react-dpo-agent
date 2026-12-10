@@ -1,0 +1,67 @@
+[
+  {
+    "path": "experiments/action_beta/adapters/0.01/adapter_model.safetensors",
+    "bytes": 161533192,
+    "sha256": "b69934a0dc504d5a9d8e66fbf91cde4a27da3cf2e9b6927372b8d76183775ffd"
+  },
+  {
+    "path": "experiments/action_beta/adapters/0.5/adapter_model.safetensors",
+    "bytes": 161533192,
+    "sha256": "71fd33b9c28b731cd60d07faed28bf47984d32cbe92c09b573bc09123ccd6d11"
+  },
+  {
+    "path": "experiments/controls/adapters/beta_0.3/adapter_model.safetensors",
+    "bytes": 645975704,
+    "sha256": "349ca6515404335b7af8d0e7371c51c77055fe505d12365ad002f4da2e4862a2"
+  },
+  {
+    "path": "experiments/controls/adapters/beta_1.0/adapter_model.safetensors",
+    "bytes": 645975704,
+    "sha256": "fedd3714743f21350eb4d70b9ab26a29172afd7673edc54519d75a96caae00b7"
+  },
+  {
+    "path": "experiments/course/adapters/beta_0.01/adapter_model.safetensors",
+    "bytes": 645975704,
+    "sha256": "a3efa817c000971870e6108a10ce65bbddcaae164e8be1804dfc632cd45e75d1"
+  },
+  {
+    "path": "experiments/course/adapters/beta_0.1/adapter_model.safetensors",
+    "bytes": 645975704,
+    "sha256": "c816c83b3282732fa23736e21922e5a4daa4b2fbf4e35cc37a863dc8d305d453"
+  },
+  {
+    "path": "experiments/course/adapters/beta_0.5/adapter_model.safetensors",
+    "bytes": 645975704,
+    "sha256": "d733385708a3070016326f17db4377f18ab1565a0e5bac9fb802a51171be3918"
+  },
+  {
+    "path": "experiments/optional/grpo_adapter/adapter_model.safetensors",
+    "bytes": 161533192,
+    "sha256": "7cdf51480ef07166c1651a57f8129357e6f8ea02dc067e7c3e809da30f49fe65"
+  },
+  {
+    "path": "experiments/passage_policy/adapters/dpo/adapter_model.safetensors",
+    "bytes": 161533192,
+    "sha256": "e9fc1371e02ce5c378447c6cbfdf63b8e6f644e069aa7979de2f08fa618c28a7"
+  },
+  {
+    "path": "experiments/passage_policy/adapters/sft/adapter_model.safetensors",
+    "bytes": 161533192,
+    "sha256": "f07851a3ffbc8ed2d6ef055ebfb0aa24598afd3dcfa675cd256bd2ecdd791ea7"
+  },
+  {
+    "path": "experiments/refinement/react_adapter/adapter_model.safetensors",
+    "bytes": 161533192,
+    "sha256": "e38bc343ac38e9c9b4b768619616e089c895d34413ad551529f76be48e50c0bf"
+  },
+  {
+    "path": "experiments/scale/react_adapter/adapter_model.safetensors",
+    "bytes": 275341720,
+    "sha256": "569d1405c321c8f2b257c97f44abe2a7b6fc5bf72aea1483b68c62c5ee1f00e9"
+  },
+  {
+    "path": "experiments/scale/seed7_adapter/adapter_model.safetensors",
+    "bytes": 161533192,
+    "sha256": "68aa94073ca77b878de5a6ab093c5e747a52f9b2bd977be313dfecfd79ce1749"
+  }
+]

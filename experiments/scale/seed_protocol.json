@@ -1,0 +1,15 @@
+{
+  "seed": 37,
+  "prefs": "2190840a2fefd205ccf777529c13bf7a6fa4ff295608c0c5e2dc4a38f305fce2",
+  "beta": 0.1,
+  "rank": 16,
+  "alpha": 32,
+  "learning_rate": 1e-05,
+  "epochs": 1,
+  "updates": 146,
+  "holdouts": [
+    "prior60",
+    "new60"
+  ],
+  "analysis": "exploratory training-seed sensitivity"
+}

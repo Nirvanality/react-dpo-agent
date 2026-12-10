@@ -1,0 +1,4 @@
+﻿name,n,correct,single_correct_number,used_calculator,parameter_error
+base,12,8,11,12,0
+original,12,8,11,12,0
+trained,12,4,12,12,0
